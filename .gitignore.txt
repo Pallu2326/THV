@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+# downloaded datasets (CC BY, users download them from the official sources)
+data/cuad/
+data/contractnli/
+*.zip
+# model caches
+.cache/

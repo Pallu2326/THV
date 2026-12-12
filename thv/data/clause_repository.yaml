@@ -1,0 +1,824 @@
+# Data-derived clause repository. Written by `thv derive-clauses`.
+version: 2
+status: DATA-DERIVED
+provenance:
+  method: A clause is expected for a contract type when it is present in at least 50% of real contracts
+    of that type in lawyer-annotated public datasets. Exemplars are annotated clause text from the train
+    splits only.
+  threshold: 0.5
+  datasets:
+    CUAD:
+      citation: 'Hendrycks et al., CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review, NeurIPS
+        2021'
+      licence: CC BY 4.0
+      contracts: 510
+      service_type_contracts: 147
+      sha256: f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a
+    ContractNLI:
+      citation: 'Koreeda & Manning, ContractNLI: A Dataset for Document-level Natural Language Inference
+        for Contracts, Findings of EMNLP 2021'
+      licence: CC BY 4.0
+      documents: 607
+      sha256: e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b
+  nda_includes_general_cuad_categories: true
+  limitations:
+  - Source contracts are mostly US (SEC filings); the same lists are used for every jurisdiction.
+  - CUAD has no confidentiality, payment, force majeure or dispute-resolution categories, so they cannot
+    appear in the service-agreement list.
+  - There is no legal-requirement tier; these datasets record drafting practice, not law.
+  - Employment contracts are out of scope (no comparable public annotated corpus).
+categories:
+  parties:
+    name: Parties
+    canonical: The two or more parties who signed the contract
+    template: 'Include a clause covering: The two or more parties who signed the contract'
+    trigger: always
+    exemplars:
+    - Each of the foregoing parties is referred to herein as a "Party" and together as the "Parties".
+      RECITALS A.
+    - Aduro Biotech, Inc., with a place of business at 740 Heinz Avenue, Berkeley, CA 94710 ("Aduro")
+      and IREYA B.V having an address at Staalwijkstraat 16, 2313 XR Leiden, the Netherlands, represented
+      by Andrea van Elsas, ("Consultant") agree to all terms and conditions of this Consulting Agreement
+      ("Agreement") dated June 1, 2020, effective as of July 1, 2020 ("Effective Date").
+    - This SITE DEVELOPMENT AND HOSTING AGREEMENT (the "Agreement") dated as of August 9, 1999 is made
+      between Hanover Direct, Inc. ("HDI"), a New Jersey Corporation, located at 1500 Harbor Boulevard,
+      Weehawken, NJ 07087, and The Deerskin Companies, Inc.
+    - OUTSOURCING AGREEMENT This OUTSOURCING AGREEMENT is entered into as of this day of , 2012 by and
+      between Twin Cities Power Holdings, LLC, a Minnesota limited liability company (the "Company"),
+      and Redwater LLC, a Minnesota limited liability company (the "Contractor").
+    - MPM ONCOLOGY IMPACT MANAGEMENT GP LLC
+    - 'Exhibit 10.1 CONSULTING AGREEMENT This CONSULTING AGREEMENT ("Agreement") effective as of this
+      1st day of March 2020 is hereby entered into between Gunston Consulting, LLC ("CONSULTANT"), a Virginia
+      limited liability company, and Medalist Diversified REIT, Inc. ("REIT" or the "Company"), a Maryland
+      corporation, collectively the "Parties." NOW THEREFORE, in consideration of the mutual promises
+      and other good and valuable consideration, the Parties hereby agree as follows: 1.'
+    - THIS SERVICE AGREEMENT FOR TRANSFER AGENT SERVICES (this "Agreement") between Blackstone / GSO Long-Short
+      Credit Income Fund, a Delaware statutory trust ("Client") and Mellon Investor Services LLC (operating
+      with the service name BNY Mellon Shareowner Services), a New Jersey limited liability company ("Agent"),
+      is dated as of January 26, 2011.
+    - Zogenix and Distributor may be referred to individually as a "Party" and collectively as the "Parties".
+    source: CUAD category 'Parties'
+    presence_rate:
+      CUAD service-type (n=147): 1.0
+      CUAD all contracts (n=510): 0.998
+  agreement_date:
+    name: Agreement Date
+    canonical: The date of the contract
+    template: 'Include a clause covering: The date of the contract'
+    trigger: always
+    exemplars:
+    - SERVICES AGREEMENT This Services Agreement (this "Agreement") is entered into on October 1, 2019
+      and is made effective as of November 1, 2019 (the "Effective Date"), by and between [ * * * ] (the
+      "Provider"), and TELCOSTAR PTE, LTD., a company organized and existing under the laws of Singapore
+      and Ability Computer & Software Industries Ltd, a company organized and existing under the laws
+      of the State of Israel (each and both of them "Recipient").
+    - Aduro Biotech, Inc., with a place of business at 740 Heinz Avenue, Berkeley, CA 94710 ("Aduro")
+      and IREYA B.V having an address at Staalwijkstraat 16, 2313 XR Leiden, the Netherlands, represented
+      by Andrea van Elsas, ("Consultant") agree to all terms and conditions of this Consulting Agreement
+      ("Agreement") dated June 1, 2020, effective as of July 1, 2020 ("Effective Date").
+    - This SITE DEVELOPMENT AND HOSTING AGREEMENT (the "Agreement") dated as of August 9, 1999 is made
+      between Hanover Direct, Inc.
+    - OUTSOURCING AGREEMENT This OUTSOURCING AGREEMENT is entered into as of this day of , 2012 by and
+      between Twin Cities Power Holdings, LLC, a Minnesota limited liability company (the "Company"),
+      and Redwater LLC, a Minnesota limited liability company (the "Contractor").
+    - This Franchise Agreement ("Agreement") made this _____ day of ________, 19____, by and between bw-3
+      FRANCHISE SYSTEMS, INC.
+    - 1.5"Effective Date" shall mean December 5, 2014.
+    - This Cooperation Agreement (this "Agreement") dated December 12, 2014, is by and among the persons
+      and entities listed on Schedule A (collectively, the "ValueAct Group", and individually a "member"
+      of the ValueAct Group), Allison Transmission Holdings, Inc.
+    - BROKER DEALER MARKETING AND SERVICING AGREEMENT FOR VARIABLE ANNUITY CONTRACTS This Broker Dealer
+      Marketing and Servicing Agreement for Variable Annuity Contracts (the "Agreement") is effective
+      this ______ day of ________________, 2013, by and among Principal Life Insurance Company ("Issuer")
+      and Princor Financial Services Corporation ("Distributor"), on the one hand, and _______________________
+      and its duly licensed insurance affiliates indicated on the signature page of this Agreement, if
+      any, (collectively "Broker Dealer"), on the other hand.
+    source: CUAD category 'Agreement Date'
+    presence_rate:
+      CUAD service-type (n=147): 0.9252
+      CUAD all contracts (n=510): 0.9216
+  expiration_date:
+    name: Expiration Date
+    canonical: On what date will the contract's initial term expire?
+    template: 'Include a clause covering: On what date will the contract''s initial term expire?'
+    trigger: always
+    exemplars:
+    - This Agreement be deemed effective as of the Effective Date, Agreement and shall terminate on December
+      31, 2020, unless terminated earlier in accordance with Section 3.2. 3.2 Each of the Recipient and
+      the Provider may, in their sole discretion, terminate this Agreement in whole or in part, at any
+      time without cause, and without liability except, in the case of the Recipient, for required payment
+      for services rendered and reimbursement for authorized expenses incurred, by providing at least
+      90 (ninety) days' prior written notice to the other party (such date, the "Services Termination
+      Date").
+    - This Agreement shall begin on the Effective Date and shall continue until December 31, 2020, unless
+      extended or earlier terminated. Either party may terminate this Agreement at any time on prior written
+      notice to the other.
+    - This Agreement shall be effective as of that date (the "Effective Date") the Site becomes fully
+      operational as set forth in writing and executed by both Parties and shall continue for a period
+      of one (1) year from the Effective Date. This Agreement shall be automatically renewed for an additional
+      one year period on each anniversary of the Effective Date, unless terminated by either Party hereto
+      upon ninety (90) days written notice to the other.
+    - This Agreement shall become effective as of the date first set forth above, and shall continue in
+      full force and effect until terminated as provided below. Section 8.02 Termination.
+    - 'Term: twelve (12) months from the date of the Agreement which term shall automatically renew for
+      an additional twelve (12) months on such date if the Agreement is not otherwise terminated according
+      to Section 8 of the Agreement. Compensation: REIT agrees to pay CONSULTANT the following consulting
+      fees, for services performed by CONSULTANT: 1.'
+    - Term and Survival a) Subject to earlier termination as provided below, this Service Agreement is
+      for the total duration of the Company's Offering (the "Initial Term") unless either party requests
+      termination at least 30 days prior to the end of the then-current term.
+    - This Agreement shall continue until January 18, 2022, and thereafter shall continue automatically
+      for successive annual periods ending on January 18th of each year, provided such continuance is
+      specifically approved at least annually by (a) the Fund's Board of Trustees and (b) a vote of a
+      majority (as defined in the 1940 Act) of the Fund's Trustees who are not interested persons (as
+      defined in the 1940 Act) of the Fund and who have no direct or indirect financial interest in the
+      operation of the Plan, in this Agreement, or any agreement related to the Plan (the "Qualified Trustees"),
+      by vote c
+    - The term ("Term") of this Agreement shall be for one hundred eighty days (180) from the date set
+      forth below unless Network 1 or Visa or MasterCard or Harris Bank doesn't approve Affiliate's ISO
+      application, in which case, the Term will be 3 years.
+    source: CUAD category 'Expiration Date'
+    presence_rate:
+      CUAD service-type (n=147): 0.898
+      CUAD all contracts (n=510): 0.8098
+  governing_law:
+    name: Governing Law
+    canonical: Which state/country's law governs the interpretation of the contract?
+    template: 'Include a clause covering: Which state/country''s law governs the interpretation of the
+      contract?'
+    trigger: always
+    exemplars:
+    - 'This Agreement and any claim, controversy or dispute arising out of or related to this Agreement,
+      any of the transactions contemplated hereby and/or the interpretation and enforcement of the rights
+      and duties of the Parties, whether arising in contract, tort, equity or otherwise, shall be governed
+      by and construed in accordance with the domestic laws of the State of Israel (including in respect
+      of the statute of limitations or other limitations period applicable to any such claim, controversy
+      or dispute), without giving effect to any choice or conflict of law provision or rule (whether of
+      the '
+    - This Agreement shall be construed and enforced in accordance with the laws of the State of California,
+      without regard to the conflict of law principles of California or any other jurisdiction. This Agreement
+      contains the entire agreement and understanding of the parties relating to the subject matter hereof
+      and merges and supersedes all prior discussions, agreements and understandings of every nature between
+      them with respect to the subject matter hereof.
+    - This Agreement shall be governed and construed and enforced in accordance with the laws of the State
+      of New York applicable to contracts made and to be performed exclusively in that State without giving
+      effect to the principles of conflict of laws.
+    - This Agreement shall be governed by and construed in accordance with the laws of the State of Minnesota,
+      without regard to conflict of law principles. Any dispute shall be heard in the courts of the state
+      of Minnesota.
+    - This Agreement shall be governed by and construed in all respects in accordance with the laws of
+      the State of New York, without giving effect to any conflicts of laws principles.
+    - This Agreement shall be governed by and construed in accordance with the laws of the State of New
+      York without reference to its conflict or choice of law rules or principles. Customer hereby submits
+      to the non-exclusive jurisdiction of the courts of the State of New York for any legal action arising
+      out of this Agreement or the performance of the obligations hereunder or thereunder.
+    - This Agreement shall be deemed to have been entered into in the State of New Jersey, and shall be
+      construed and interpreted in accordance with the laws of that State applicable to agreements made
+      and to be performed in the State of New Jersey.
+    - (a) This Agreement is governed in all respects by the laws of the State of Delaware without giving
+      effect to its conflict of laws principles. Each Party hereby irrevocably submits for all disputes
+      to the exclusive jurisdiction and venue of the state and federal courts located in New York, New
+      York.
+    source: CUAD category 'Governing Law'
+    presence_rate:
+      CUAD service-type (n=147): 0.8776
+      CUAD all contracts (n=510): 0.8569
+  effective_date:
+    name: Effective Date
+    canonical: The date when the contract is effective
+    template: 'Include a clause covering: The date when the contract is effective'
+    trigger: always
+    exemplars:
+    - SERVICES AGREEMENT This Services Agreement (this "Agreement") is entered into on October 1, 2019
+      and is made effective as of November 1, 2019 (the "Effective Date"), by and between [ * * * ] (the
+      "Provider"), and TELCOSTAR PTE, LTD., a company organized and existing under the laws of Singapore
+      and Ability Computer & Software Industries Ltd, a company organized and existing under the laws
+      of the State of Israel (each and both of them "Recipient").
+    - Aduro Biotech, Inc., with a place of business at 740 Heinz Avenue, Berkeley, CA 94710 ("Aduro")
+      and IREYA B.V having an address at Staalwijkstraat 16, 2313 XR Leiden, the Netherlands, represented
+      by Andrea van Elsas, ("Consultant") agree to all terms and conditions of this Consulting Agreement
+      ("Agreement") dated June 1, 2020, effective as of July 1, 2020 ("Effective Date").
+    - This Agreement shall be effective as of that date (the "Effective Date") the Site becomes fully
+      operational as set forth in writing and executed by both Parties and shall continue for a period
+      of one (1) year from the Effective Date. This Agreement shall be automatically renewed for an additional
+      one year period on each anniversary of the Effective Date, unless terminated by either Party hereto
+      upon ninety (90) days written notice to the other.
+    - This Agreement shall become effective as of the date first set forth above, and shall continue in
+      full force and effect until terminated as provided below. Section 8.02 Termination.
+    - 43, Constanta, Judetul Constanta, Romania ("Telnet") as of the 1s t day of June, 2004.
+    - Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy March 27, 2019)
+    - This Sponsorship Agreement ("Agreement") is entered into as of the 14th day of May, 1999 ("Effective
+      Date"), by and between Intuit Inc.
+    - This Agreement is entered into on February 26, 1999, (the "Effective Date") by and between Mortgage
+      Logic.com, Inc.
+    source: CUAD category 'Effective Date'
+    presence_rate:
+      CUAD service-type (n=147): 0.8231
+      CUAD all contracts (n=510): 0.7647
+  anti_assignment:
+    name: Anti-Assignment
+    canonical: Is consent or notice required of a party if the contract is assigned to a third party?
+    template: 'Include a clause covering: Is consent or notice required of a party if the contract is
+      assigned to a third party?'
+    trigger: always
+    exemplars:
+    - Provider may not assign, delegate or otherwise transfer either this Agreement or any of its rights,
+      interests, or obligations hereunder without the prior written approval of Recipient. 6.3 Counterparts.
+    - This Agreement shall not be assignable by Consultant. This Agreement may be executed in any number
+      of counterparts, and each such counterpart shall be deemed to be an original instrument, but all
+      such counterparts together shall constitute but one agreement.
+    - (d) The Contractor shall not assign this Agreement or any of its rights, powers, duties or obligations
+      hereunder without the express prior written consent of the Company, which shall not be unreasonably
+      withheld. (e) At all times during the term of this Agreement, the Contractor shall provide all information
+      relating to the Offering, the Renewable Note Program or the Note Portfolio reasonably requested
+      by the Company in a timely manner and shall use its best efforts to insure that such information
+      is complete and accurate in all material respects.
+    - Neither Party may assign or transfer this Agreement or any rights or obligations hereunder without
+      the prior written consent of the other Party, except that a Party may make such an assignment or
+      transfer without the other Party's written consent to (a) any of its Affiliates, in whole or in
+      part, or (b) any Third Party in connection with (i) the acquisition of such Party by or merger or
+      consolidation of such Party with another entity or (ii) a merger, consolidation, sale of stock,
+      sale of all or substantially all of such Party's assets or other similar transaction in which such
+      Third Party eit
+    - Any attempted assignment without such consent shall be void and of no effect. Notwithstanding anything
+      contained in this Section to the contrary, Hydraspin may assign this Agreement upon written notice
+      to Distributor to any entity which controls, is controlled by or under common control with Hydraspin
+      or to any successor to or purchaser of all or substantially all of its assets or stock, by merger
+      or otherwise.
+    - Except as expressly provided for herein, neither party may assign or otherwise transfer any of its
+      rights or obligations under this Agreement without the other party's prior written approval and
+      any such assignment or transfer shall be void. This Agreement does not create, and shall not be
+      construed as creating, any rights enforceable by any person not a party to this Agreement.
+    - This Agreement may not be assigned by either party without the prior written consent of the other
+      party. If any provision in this Agreement should be held illegal or unenforceable, no other provision
+      of this Agreement shall be affected.
+    - Notwithstanding the foregoing, no assignment or attempted assignment by Sponsor shall be valid except
+      to a party which intends to continue the business of Sponsor as presently conducted. Sponsor does
+      hereby consent to any transfer or assignment by FNW of its rights under this Agreement to an affiliate
+      of FNW without any additional prior consent of Sponsor.
+    source: CUAD category 'Anti-Assignment'
+    presence_rate:
+      CUAD service-type (n=147): 0.7551
+      CUAD all contracts (n=510): 0.7333
+  cap_on_liability:
+    name: Cap On Liability
+    canonical: Cap On Liability
+    template: 'Include a clause covering: Cap On Liability'
+    trigger: always
+    exemplars:
+    - (a) In the event the Company terminates this Agreement, the Company shall pay to HDI a termination
+      payment, (the "Termination Payment") the amount of which shall be an amount equal to the aggregate
+      Net Sales for the twelve (12) months preceding the Termination Date less $800,000, the balance of
+      which shall be divided by two.
+    - but specifically excluding any and all consequential punitive or other indirect damages.
+    - NEITHER PARTY SHALL BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, OR ANY SPECIAL, CONSEQUENTIAL,
+      INCIDENTAL, OR INDIRECT DAMAGES ARISING FROM OR RELATING TO ANY BREACH OF THIS AGREEMENT, REGARDLESS
+      OF ANY NOTICE OF THE POSSIBILITY OF SUCH DAMAGES. NOTWITHSTANDING THE FOREGOING, NOTHING IN THIS
+      SECTION 11.4 IS INTENDED TO OR SHALL LIMIT OR RESTRICT THE INDEMNIFICATION RIGHTS OR OBLIGATIONS
+      OF ANY PARTY UNDER SECTION 11.1 or 11.2, OR DAMAGES AVAILABLE FOR A PARTY'S BREACH OF CONFIDENTIALITY
+      OBLIGATIONS UNDER ARTICLE 12.
+    - UNLESS EXPRESSLY PROVIDED HEREUNDER, IN NO EVENT SHALL EITHER PARTY OR ANY OF ITS RESPECTIVE AFFILIATES
+      AND THEIR RESPECTIVE OFFICERS, DIRECTORS AND EMPLOYEES BE LIABLE UNDER THIS AGREEMENT FOR SPECIAL,
+      INDIRECT, PUNITIVE, INCIDENTAL OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY UNDER THIS AGREEMENT,
+      OF ANY KIND WHATEVER AND HOWEVER CAUSED, AND WHETHER BASED ON AN ACTION OR CLAIM IN CONTRACT, TORT
+      (INCLUDING NEGLIGENCE), BREACH OF STATUTORY DUTY OR OTHERWISE, AND EVEN IF FORESEEABLE OR SUFFERED
+      IN CIRCUMSTANCES WHERE A PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH LOSSES.
+    - '11.5 Subject to Clause 11.6. SEV will indemnify and keep DCL indemnified in full against all Liabilities
+      arising directly or indirectly in connection with: 11.5.1 any Employment Costs arising in relation
+      to the Contracted Period in relation to the Employees; 14'
+    - THE WARRANTIES OF WGT AND THE REMEDIES OF DISTRIBUTOR SET FORTH IN PARGRAPHS 14 AND 15 ARE EXCLUSIVE
+      AND IN SUBSTITUTION FOR, AND DISTRIBUTOR HEREBY WAIVES, RELEASES AND DISCLAIMS.
+    - 'EACH PARTY''S MAXIMUM LIABILITY FOR DAMAGES CAUSED BY ITS FAILURE TO PERFORM ITS OBLIGATIONS UNDER
+      THE AGREEMENT IS LIMITED TO: (A) PROVEN DIRECT DAMAGES FOR CLAIMS ARISING OUT OF PERSONAL INJURY
+      OR DEATH, OR DAMAGE TO TANGIBLE PROPERTY CAUSED BY THE PARTY''S NEGLIGENT OR WILLFUL MISCONDUCT;
+      AND (B) PROVEN DIRECT DAMAGES FOR ANY AND ALL CLAIMS ARISING FROM OR IN CONNECTION WITH OR RELATING
+      TO THIS AGREEMENT OR THE LICENSED SOFTWARE OR SERVICES, NOT TO EXCEED AN AMOUNT EQUAL TO THE AMOUNT
+      OF FEES ACTUALLY PAID BY CHANNEL PARTNER TO IPASS DURING THE SIX (6) MONTHS PRECEDING THE FIRST
+      EVENT GIVING '
+    - UNDER NO CIRCUMSTANCES, INCLUDING NEGLIGENCE, SHALL XACCT BE LIABLE FOR ANY SPECIAL, INCIDENTAL
+      OR CONSEQUENTIAL DAMAGES INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOST PROFITS, LOSS OF DATA,
+      OR COSTS OF PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES, ARISING IN ANY WAY OUT OF THIS AGREEMENT
+      OR THE USE OF THE PRODUCT AND DOCUMENTATION EVEN IF XACCT HAS BEEN ADVISED OF THE POSSIBILITY OF
+      SUCH DAMAGES OR LOSSES.
+    source: CUAD category 'Cap On Liability'
+    presence_rate:
+      CUAD service-type (n=147): 0.5918
+  termination_for_convenience:
+    name: Termination For Convenience
+    canonical: Termination For Convenience
+    template: 'Include a clause covering: Termination For Convenience'
+    trigger: always
+    exemplars:
+    - 3.2 Each of the Recipient and the Provider may, in their sole discretion, terminate this Agreement
+      in whole or in part, at any time without cause, and without liability except, in the case of the
+      Recipient, for required payment for services rendered and reimbursement for authorized expenses
+      incurred, by providing at least 90 (ninety) days' prior written notice to the other party (such
+      date, the "Services Termination Date"). 3.3 Breach.
+    - Either party may terminate this Agreement at any time on prior written notice to the other. This
+      Agreement may be extended upon mutual written agreement of the parties.
+    - The Contractor will have the ability to terminate this Agreement by giving 90 days' prior written
+      notice to the Company. Section 8.03 Termination Without Termination of Offering.
+    - In addition, either you or Nationwide may terminate this Agreement (i) upon the material breach
+      of this Agreement by the other or (ii) for any reason on at least ninety (90) days written notice
+      to the other party. 3
+    - Commencing on the later of (i) [ * ] of the First Commercial Sale of the Binimetinib Product in
+      the Ono Territory, or (ii) [ * ] of the First Commercial Sale of the Encorafenib Product in the
+      Ono Territory, Ono shall have the right to terminate this Agreement, for any reasons by giving [
+      * ] advance written notice to Array which shall be accompanied by the rationale for such termination.
+    - 'Termination 11.1 TERMINATION WITHOUT CAUSE Either Party may terminate this Agreement at any time
+      during the term of this Agreement for any reason upon two weeks written notice to the other Party.
+      Upon termination of this Agreement for any reason: (a) all provision of Service and Deliverables
+      by Developer will immediately cease; (b) Client will pay Fees or all Services and Deliverables provided
+      by Developer to Client up to and including the ate of termination; and (c) in compliance with Section
+      6.1 of this Agreement, Developer will transfer all Works to Client as of the date of termination.'
+    - C) Either party may terminate this agreement by providing Ninety days Written Notice. 17.
+    - Notwithstanding any other provision of this Agreement, Rogers may terminate this Agreement, at any
+      time, upon sixty (60) days' prior written notice to Licensor. 19.
+    source: CUAD category 'Termination For Convenience'
+    presence_rate:
+      CUAD service-type (n=147): 0.5306
+  nda_limited_use:
+    name: Limited use
+    canonical: Receiving Party shall not use any Confidential Information for any purpose other than the
+      purposes stated in Agreement.
+    template: 'Address limited use (for example: Receiving Party shall not use any Confidential Information
+      for any purpose other than the purposes stated in Agreement, or its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - In respect to the Confidential Information, the Recipient hereby undertakes;
+    - '2. Subject to the provisions of Clauses 4 and 7 hereof, the Receiving Party undertakes:'
+    - That I will not disclose any Information regarding these businesses to any other person who has
+      not also signed and dated this agreement, except to secure their advice and counsel, in which case
+      I agree to obtain their consent to maintain such confidentiality.
+    - The Recipient will use Confidential Material only as strictly required for the Purpose and only
+      in the manner and upon the terms specified in this Agreement.
+    - The Undersigned agree that they shall not use proprietary information or trade secrets unknown to
+      the general public belonging to the Providing Party for their own use or for any purpose, other
+      than the purpose authorized in writing by the Providing Party to the benefit of the joint business
+      effort of the parties.
+    - Any Proprietary Information provided by one Party to the other shall be used only in furtherance
+      of the Purpose.
+    - 1. Each Party agrees not to use the Confidential Information in any fashion, form, or manner for
+      any purpose other than the Purpose.
+    - The Partner shall use confidential information from M&R for no other purposes than the project unless
+      M&R has approved of such a different use in writing beforehand.
+    source: ContractNLI hypothesis nda-4
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.8797
+  nda_sharing_with_third_parties:
+    name: Sharing with third-parties
+    canonical: Receiving Party may share some Confidential Information with some third-parties (including
+      consultants, agents and professional advisors).
+    template: 'Address sharing with third-parties (for example: Receiving Party may share some Confidential
+      Information with some third-parties (including consultants, agents and professional advisors), or
+      its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - The receiving party will not disclose this Agreement or Confidential Information, e(cid:91)cept
+      to the receiving party's officials,
+    - Confidential Information shall be used solely for the Purpose, and the Parties agree that it shall
+      only disclose Confidential Information to those employees and consultants who have a need to know
+      such Confidential Information in furtherance of the Purpose.
+    - 'The Receiving Party shall, during the term of this Agreement and for a period of five (5) years
+      after the termination of this Agreement, use reasonable care to maintain the confidentiality of
+      Confidential Information and to limit its disclosure to only:'
+    - DISCLOSEE agrees not to disclose such Confidential Information and Material to any person, organization,
+      representative, entity, business, manufacturer, designer or corporation other than those individuals
+      reasonably necessary for the purpose NUSD is using DISCLOSEE.
+    - The receiving Party shall not disclose or communicate Confidential Information to any third party,
+      except as herein provided.
+    - 1. Phoenix and Company agree that they shall hold in confidence and shall not disclose any Confidential
+      Information (as defined in Paragraph 2 below) without the prior written authorization from a corporate
+      officer of the party to whom the information belongs nor use such Confidential Information for any
+      purpose other than that contemplated by this Agreement.
+    - 'Unless otherwise expressly authorized to the contrary by STI in a prior signed writing, Pinetree
+      shall not, either directly or indirectly:'
+    - Receiving Party shall carefully restrict access to Confidential Information to any employees, contractors,
+      agents, and any other third parties as is reasonably required and shall require those persons to
+      sign non-disclosure restrictions at least as protective as those in this Agreement.
+    source: ContractNLI hypothesis nda-7
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.8649
+  nda_sharing_with_employees:
+    name: Sharing with employees
+    canonical: Receiving Party may share some Confidential Information with some of Receiving Party's
+      employees.
+    template: 'Address sharing with employees (for example: Receiving Party may share some Confidential
+      Information with some of Receiving Party''s employees, or its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - 2. Each Party may reveal the Confidential Information only to its employees, agents and consultants
+      who have a need to know such information for the purpose of this Agreement and who have been duly
+      informed of the confidential nature of the Confidential Information.
+    - In addition, ICC Court members are only permitted to disclose Confidential information or Proprietary
+      information for the sole purpose of conflict checks.
+    - As used in this Agreement, a party’s “Representatives” shall include the directors, officers, employees,
+      agents, partners or advisors of such party and those of its parent company, subsidiaries and affiliates
+      (including, without limitation, attorneys, accountants, consultants, bankers and financial advisors).
+    - As used in this Agreement, the “Representatives” stated above shall mean such party’s officers,
+      employees, agents, consultants or other representatives.
+    - In consideration of such information being furnished to each party and/or its subsidiaries, directors,
+      officers, employees, authorized agents and representatives, or advisors (including, without limitation,
+      financial advisors, attorneys, accountants and other consultants engaged in connection with the
+      Transaction, but expressly excluding any partners or other third parties (other than the subsidiaries
+      of a party) who will or may provide equity, debt or other financing for a Transaction) (collectively,
+      “Representatives”), each party agrees to treat such information about the disclosing party or about
+      any third party (whether or not such information is marked as confidential) that is furnished now
+      or in the future, or that was furnished prior to the date hereof for the purpose of the consideration
+      of, or in connection with, a Transaction, to the receiving party or its Representatives by or on
+      behalf of the disclosing party (whether prepared by the disclosing party, its advisors or otherwise
+      and irrespective of the manner or form in which it was furnished, whether oral, written, electronic
+      or in some other form) (herein collectively referred to as the “Evaluation Material”) in accordance
+      with the provisions of this Confidentiality Agreement (this “Agreement”), and to take or abstain
+      from taking certain other actions, as set forth below.
+    - As a condition to such information being furnished to you, the stockholders of your ultimate parent,
+      and your direct and indirect affiliates, directors, officers, employees, agents, advisors (including,
+      without limitation, attorneys, accountants, consultants, bankers and financial advisors), BDT Capital
+      Partners LLC and any other specific financing source that the Seller approves to be included as
+      a Representative, such approval of the Seller not to be unreasonably withheld, conditioned or delayed
+      (collectively, “Representatives”), you agree to treat any information concerning the Seller (whether
+      prepared by the Seller, its Representatives or otherwise and irrespective of the form of communication)
+      that is furnished hereunder to you or your Representatives now or in the future by or on behalf
+      of the Seller (herein collectively referred to as the “Evaluation Material”) in accordance with,
+      and subject to, the provisions of this letter agreement (this “Agreement”), and to take or abstain
+      from taking certain other actions hereinafter set forth.
+    - The Recipient agrees not to disclose the Confidential Information to any third parties or to any
+      of its employees, directors, officers, agents, contractors, consultants, advisors, or other representatives
+      (collectively “Representatives”), except those Representatives who have a need to know the Confidential
+      Information for accomplishing the Authorized Purpose described herein.
+    - Therefore, the Seller and Guarantor agree that at all times from after the date hereof, they will
+      not, directly or indirectly, without the prior written consent of the Buyer, disclose to any person,
+      firm, company or other entity (other than the Buyer or any of its Affiliates) any Confidential Information,
+      except to the extent that
+    source: ContractNLI hypothesis nda-5
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.8369
+  nda_none_inclusion_of_non_technical_information:
+    name: None-inclusion of non-technical information
+    canonical: Confidential Information shall only include technical information.
+    template: 'Address none-inclusion of non-technical information (for example: Confidential Information
+      shall only include technical information, or its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - '"Confidential Information" means any confidential or proprietary information, clinical study protocols,
+      technical data, trade secrets, or know-how of Submitting Party, including, but not limited to, that
+      which relates to research, clinical studies, products, services, customers, markets, software, developments,
+      inventions, processes, designs, drawings, engineering, business strategies, operations, plants and
+      facilities, marketing or finances.'
+    - Confidential Information includes any data, software, software documentation, source code, documentation
+      for functional specifications, development guidelines, inventions, training materials, third party
+      confidential information, and any information about NostraData which is disclosed to the Confidant
+      in connection with the Datathon.
+    - In this agreement, Confidential Information means confidential information disclosed by the Discloser
+      to the Recipient, including information relating to its business, operations, products, customers
+      or plans, but excluding any information that is or becomes generally available to the public, was
+      already lawfully in the possession of the Recipient, or is developed by the Recipient independently
+      of any disclosure by the Discloser.
+    - 'The confidential information to be disclosed under this Agreement (“Confidential Information”)
+      can be described as and includes:'
+    - As used in this Agreement, "Confidential Information" refers to any information which entails personal
+      details of fellow members, supporters, associates such as names, addresses, telephone numbers and
+      other contact details as well as operational manuals, methods, computer software, works of art,
+      drafts and designs, financial data, places of meetings, secrets and other proprietary information
+      related to the past, current, future and proposed activities of the Society, and any other information
+      which is privileged, proprietary and confidential.
+    - ”Confidential Information” shall include all technical and non-technical information provided by
+      either party to the other, including but not limited to materials generated by Khronos and by Members
+      on behalf of Khronos, and not specifically designated as non-Confidential by the providing party,
+      including all versions and revisions of draft specifications and any passwords and minutes provided
+      to either Participant or Khronos under this agreement.
+    - 1.1 "Confidential Information" means all non-public information of CMHC and the Absence Management
+      Services, and all personal information of CMHC employees, disclosed to the Proponent in aggregate
+      or otherwise, including, without limitation, any functional, technical, operational and business
+      information relating to CMHC or its Absence Management Program including, but not limited to, demographics,
+      policies, procedures, absence management details, financial data, product/service specifications
+      and designs, data models, member data, medical data, return to work plans and communication plans.
+    - “Proprietary Information” means any confidential, proprietary, or trade secret information concerning
+      Discloser’s
+    source: ContractNLI hypothesis nda-2
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.7842
+  nda_permissible_acquirement_of_similar_information:
+    name: Permissible acquirement of similar information
+    canonical: Receiving Party may acquire information similar to Confidential Information from a third
+      party.
+    template: 'Address permissible acquirement of similar information (for example: Receiving Party may
+      acquire information similar to Confidential Information from a third party, or its opposite, as
+      the parties agree).'
+    trigger: always
+    exemplars:
+    - 'As used in this Agreement, "CONFIDENTIAL INFORMATION" means all information disclosed by Premisys
+      or its agents to Recipient (or to Recipient''s attorneys, accountants or other professional advisors,
+      collectively, its "REPRESENTATIVES") in connection with the Business Purpose, including without
+      limitation, information regarding Premisys'' products, computer software, technology, agreements,
+      customers, suppliers, financial condition, business plans or strategies and also includes all information
+      contained in any notes, analyses, compilations, studies, interpretations or other documents prepared
+      by Recipient or its Representatives which contain, reflect or are based upon, in whole or in part,
+      the information furnished by Premisys or its agents; PROVIDED, HOWEVER, that Confidential Information
+      will NOT include information that:'
+    - No confidentiality and non-disclosure obligations shall apply if, and to the extent that the Confidential
+      Information -
+    - '2. Notwithstanding Section 1, the term “Confidential Information” shall not include information
+      or documentation that the receiving party can show:'
+    - '(i) The obligations of the above paragraph "2" shall not apply to any information which:'
+    - 'The obligations of the parties pursuant to the provisions of this agreement shall not apply to
+      any information that:'
+    - Confidential Information shall not include any data or information that has been voluntarily disclosed
+      to the public by the Company (except where such public disclosure has been made by Master Distributor
+      or any other person or entity without authorization), or that has been independently developed and
+      disclosed by others (except where such independent development and disclosure has been made by Master
+      Distributor or any other person or entity without authorization), or that otherwise enters the public
+      domain through lawful means.
+    - '(b) Notwithstanding anything contained in this Agreement to the contrary, the following types of
+      information and materials shall not constitute "Confidential Information" for purposes of this Agreement
+      and neither Party shall have any obligations to the other Party hereunder with respect to any information
+      or materials if, when or to the extent that such information or materials:'
+    - 2. The aforementioned non-disclosure obligation and restriction of use laid down herein does not
+      extend to such information which is state of the art in the public domain and to which the Recipient
+      has access without breach of law, and also not to such information to which the Recipient already
+      had access without breach of law before the Information was disclosed to him by the Discloser, and
+      finally not to such information which the Recipient was eligible to obtain from a third party.
+    source: ContractNLI hypothesis nda-13
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.7479
+  nda_no_licensing:
+    name: No licensing
+    canonical: Agreement shall not grant Receiving Party any right to Confidential Information.
+    template: 'Address no licensing (for example: Agreement shall not grant Receiving Party any right
+      to Confidential Information, or its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - All Confidential Information delivered by either Party to the other pursuant to this Agreement shall
+      be and remain the property of the Disclosing Party.
+    - 5. The parties are the owners or exclusive licensees of protected intellectual property, including
+      but not limited to trademarks, patents and copyrights.
+    - (d) By making Confidential Information or other information available to the Recipient or the Recipient’s
+      Representatives, the Provider is not, and shall not be deemed to be, granting (expressly or by implication)
+      any license or other right under or with respect to any patent, trade secret, copyright, trademark
+      or other proprietary or intellectual property right.
+    - All material containing Confidential Information furnished by or obtained from the disclosing party,
+      including without limitation, magnetic tapes, documents, manuals, specifications, flowcharts, program
+      listings and data file printouts, engineering drawings, architects plans, planning documents, ("the
+      Materials"), shall be and remain the property of the disclosing party and shall not be reproduced
+      in whole or part without the disclosing party's express written consent.
+    - 5. The parties recognize and agree that nothing contained in this Agreement shall be construed as
+      granting any property rights, by license or otherwise, to any Confidential Information of the other
+      party disclosed pursuant to this Agreement, or to any invention or any trade secret, patent, copyright,
+      trademark, or other intellectual property right associated with such Confidential Information.
+    - 3. All materials transmitted from one party to the other and containing proprietary information
+      shall remain the property of the transferor and shall be returned upon request, and receipt of such
+      materials agrees not to reproduce said materials without written consent of the transferor of the
+      materials.
+    - The Receiving Party acknowledges that the Confidential Information is proprietary to the Disclosing
+      Party, has been developed and obtained through great efforts by the Disclosing Party and that Disclosing
+      Party regards all of its Confidential Information as trade secrets
+    - All Confidential Information transmitted hereunder shall be and remain the property of TSR, and
+      all such Information and any copies thereof shall be promptly returned to TSR upon request or destroyed
+      at TSR's option.
+    source: ContractNLI hypothesis nda-15
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.7446
+  nda_survival_of_obligations:
+    name: Survival of obligations
+    canonical: Some obligations of Agreement may survive termination of Agreement.
+    template: 'Address survival of obligations (for example: Some obligations of Agreement may survive
+      termination of Agreement, or its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - The obligations of each receiving party hereunder with respect to the non-disclosure and use of
+      the disclosing party's Confidential Information shall survive until such time as all such Confidential
+      Information disclosed hereunder becomes publicly known and made generally available through no action
+      or inaction of the receiving party.
+    - In this instance The Company undertakes to honor the confidentiality of said Confidential Information
+      for an unlimited term or at the very least for as long as such Confidential Information remains
+      a trade secret.
+    - 'For the term of the License Agreement and a period of [***] thereafter (and indefinitely with respect
+      to any individually identifiable health information disclosed by BIDMC to Licensee, if any), each
+      Recipient agrees that:'
+    - This Agreement shall become effective upon execution by the parties and shall continue in full force
+      and effect for a period of two (2) years from the date thereof, provided however, that the obligations
+      of the parties contained herein shall continue for a period of five (5) years following the date
+      of such termination.
+    - Notwithstanding anything to the contrary herein, each Party's rights and obligations under this
+      Agreement, irrespective of termination of this Agreement, shall survive until the 18 month anniversary
+      of this Agreement, even after the return or destruction of Confidential Information by the Recipient
+      (the "Confidential Period"), provided that for any and all trade secrets of the Disclosing Party,
+      the Confidential Period shall last for as long as such Confidential Information qualifies as a trade
+      secret under applicable federal, state and/or local law.
+    - After that, the Recipient is to continue to protect the information received during the term of
+      this Agreement from unauthorized use or disclosure indefinitely.
+    - Such termination shall not affect NIST’s duties with respect to Proprietary Information disclosed
+      prior to termination.
+    - However, with respect to trade secrets, such obligations will survive for so long as such Confidential
+      Information constitutes a trade secret under the Uniform Trade Secrets Act.
+    source: ContractNLI hypothesis nda-19
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.7199
+  nda_permissible_post_agreement_possession:
+    name: Permissible post-agreement possession
+    canonical: Receiving Party may retain some Confidential Information even after the return or destruction
+      of Confidential Information.
+    template: 'Address permissible post-agreement possession (for example: Receiving Party may retain
+      some Confidential Information even after the return or destruction of Confidential Information,
+      or its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - Notwithstanding the foregoing, the Receiving Party and its Representatives may retain copies of
+      Confidential Information stored in standard archival or computer back-up systems or retained pursuant
+      to such Person’s normal document retention practices, for litigation and regulatory purposes or
+      to the extent required by applicable law, provided that all such information retained by the Receiving
+      Party or its Representatives shall continue to be held subject to the terms and conditions of this
+      Agreement.
+    - Upon the termination of this Agreement, Recipient shall promptly return to MS.
+    - Upon request, the Receiving Party agrees to promptly return or destroy all originals and copies
+      of any of the Confidential Information obtained from the Disclosing Party and thereafter the obligations
+      of the Receiving Party under this Agreement shall be determined, save for the Receiving Party being
+      liable for any antecedent breaches during the subsistence of this Agreement.
+    - Proprietary Information shall be, upon request at any time, destroyed or returned to the disclosing
+      Party, provided that receiving Party may retain one (1) copy of such Proprietary Information for
+      purposes of monitoring compliance with its obligations under this Non-Disclosure Agreement.
+    - IX. The CONTRACTOR will return all documents, information, knowledge, samples and data provided
+      in the course of the cooperation including all copies thereof to the PURCHASER.
+    - Notwithstanding this Section 4(f), the Receiving Party shall not be required to purge Confidential
+      Information from its computer system’s historical back-up media, provided that such Confidential
+      Information that is retained will remain subject to the terms of this Agreement.
+    - (3) If a transaction between the Companies is not consummated or if either party at any time so
+      requests, each party will promptly return to the other party all copies of the Evaluation Material
+      in its possession or in the possession of its Representatives, and each party will destroy all copies
+      of any analyses, compilations, studies or other documents prepared by it or for its use containing
+      or reflecting any Evaluation Material.
+    - 5. At the termination of this examination, both parties agree to return to each other all of the
+      documents and other information provided in connection with this examination, and all copies thereof,
+      as soon as requested by the other party.
+    source: ContractNLI hypothesis nda-20
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.659
+  nda_notice_on_compelled_disclosure:
+    name: Notice on compelled disclosure
+    canonical: Receiving Party shall notify Disclosing Party in case Receiving Party is required by law,
+      regulation or judicial process to disclose any Confidential Information.
+    template: 'Address notice on compelled disclosure (for example: Receiving Party shall notify Disclosing
+      Party in case Receiving Party is required by law, regulation or judicial process to disclose any
+      Confidential Information, or its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - If Recipient or its Representatives are requested or required (by law, rule, regulation or any similar
+      process) to disclose any of the Evaluation Material or any of the facts disclosure of which is prohibited
+      under Section 4 above, Recipient shall (only to the extent legally permissible and reasonably practicable)
+      provide Provider with prompt written notice (email is permissible) of any such request or requirement
+      together with copies of the material proposed to be disclosed so that Provider may seek a protective
+      order or other appropriate remedy and/or waive compliance with the provisions of this Agreement.
+    - 'Additionally, it shall not be considered a breach of this NDA if Recipient discloses Confidential
+      Information if and only to the extent:'
+    - '3. The obligations of confidentiality under this Agreement shall not apply to any information that:'
+    - If any party becomes legally compelled to disclose Confidential Information of the other, the party
+      so compelled shall promptly notify the other party and shall cooperate with the other party in securing
+      a protective order or any similar action taken to maintain the confidentiality of such Confidential
+      Information.
+    - In the event that law, legal process, court order or any governmental or regulatory authority requires
+      the Receiving Company or any of its Representatives to disclose all or any portion of the Confidential
+      Information, the Receiving Company or such Representative may do so; provided that it shall immediately
+      provide written notice to Owner of the required disclosure, unless such notice is prohibited by
+      law, so that Owner may have an opportunity to seek an appropriate protective order.
+    - 10. If disclosure (transfer, announcement) of Confidential Information is required from the Receiving
+      Party and/or its representatives by a court or another governmental body, the Receiving Party shall
+      promptly, but in any event before the disclosure (or transfer/announcement) of the Confidential
+      Information, notify the Disclosing Party in writing and provide the Disclosing Party with the opportunity
+      to take appropriate measures to protect and preserve confidentiality of such information.
+    - In the event that the Receiving Party or any of its Representatives are requested or required (either
+      by law, rule, regulation, or other applicable judicial or governmental order or by oral questions,
+      interrogatories, requests for information or documents in legal proceedings, subpoena, civil investigative
+      demand or other similar process) to disclose any of the Evaluation Material or Discussion Information,
+      the Receiving Party shall provide the Disclosing Party with prompt written notice of any such request
+      or requirement so that the Disclosing Party may in its sole discretion and expense seek a protective
+      order or other appropriate remedy and/or waive compliance with the provisions of this letter agreement.
+    - The term, “Confidential Information”, does not include, and the Company has no obligation to protect
+      information which is
+    source: ContractNLI hypothesis nda-8
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.6557
+  nda_inclusion_of_verbally_conveyed_information:
+    name: Inclusion of verbally conveyed information
+    canonical: Confidential Information may include verbally conveyed information.
+    template: 'Address inclusion of verbally conveyed information (for example: Confidential Information
+      may include verbally conveyed information, or its opposite, as the parties agree).'
+    trigger: always
+    exemplars:
+    - 3. As used herein "Confidential Information" means all proprietary or confidential information of
+      the Disclosing Party, including but not limited to Confidential Information regarding its products,
+      suppliers, customers, technology, pricing, business plan, activities or know-how, whether disclosed
+      directly or indirectly, in writing (marked as Confidential Information), orally or by drawings or
+      inspection of documents.
+    - If Confidential Information is transmitted orally, the Disclosing Party shall promptly provide a
+      writing indicating that such oral communication constituted Confidential Information.
+    - 3. Where practical, Confidential Information shall be disclosed in Documentary or tangible form
+      marked "Confidential".
+    - As a condition to being furnished such confidential and proprietary information, you agree to treat
+      any such information, whether written or oral, concerning the Company or any of its subsidiaries,
+      Affiliates (as such term is defined in Rule 12b-2 of the Securities Exchange Act of 1934, as amended)
+      or divisions (whether prepared by the Company, its advisors or otherwise) that is furnished on or
+      after the date hereof to you by or on behalf of the Company (herein collectively referred to as
+      the “Evaluation Material”) in accordance with the provisions of this letter agreement and to take
+      or abstain from taking certain other actions herein set forth.
+    - Orally given information need only be kept secret if designated as confidential information at the
+      time of its disclosure and supplied in addition within 14 (fourteen) days to the receiving party
+      in summarised written form marked as confidential.
+    - '“Confidential Information:” means all confidential information (however recorded, preserved or
+      disclosed) disclosed by a Party or its Representatives to the other Party and that Party''s Representatives
+      including but not limited to: the fact that discussions and negotiations are taking place concerning
+      the Purpose and the status of those discussions and negotiations; any information that would be
+      regarded as confidential by a reasonable business person relating to:'
+    - Where the Proprietary Information has not been or cannot be reduced to written form at the time
+      of disclosure and such disclosure is made orally and with prior assertion of proprietary rights
+      therein, such orally disclosed proprietary information shall only be protected in accordance with
+      this Non-Disclosure Agreement provided that complete written summaries of all proprietary aspects
+      of any such oral disclosures shall have been delivered by Applicant to the individual identified
+      in Paragraph 3 below, within 20 calendar days of said oral disclosures.
+    - If Confidential Information is in written form, the Disclosing Party shall label or stamp the materials
+      with the word "Confidential" or some similar warning.
+    source: ContractNLI hypothesis nda-3
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.6507
+  nda_permissible_development_of_similar_information:
+    name: Permissible development of similar information
+    canonical: Receiving Party may independently develop information similar to Confidential Information.
+    template: 'Address permissible development of similar information (for example: Receiving Party may
+      independently develop information similar to Confidential Information, or its opposite, as the parties
+      agree).'
+    trigger: always
+    exemplars:
+    - '"INFORMATION" does not include information, technical data or know-how which the receiving party
+      establishes:'
+    - 'The obligation to observe secrecy under this Agreement shall not apply to:'
+    - 'Notwithstanding the foregoing, Confidential Information does not include information which:'
+    - '5. Notwithstanding any thing else in this Agreement, the confidentiality restrictions of this Agreement
+      shall not apply to information that:'
+    - 'Information does not constitute Confidential Information if: (а) it is in the public domain or
+      enters the public domain through no fault of The Company;'
+    - '1. As used herein, the term "Proprietary Information" means trade secrets or confidential commercial,
+      technical and/or financial information of the Discloser whether developed outside of the Project
+      or in connection with the Project, except information which the Recipient can show:'
+    - Confidential Information also excludes information in the public domain for a reason, other than
+      a breach of this Confidentiality and Non-Disclosure Undertaking, with any party, or independently
+      developed by the Vendor without reference to information provided by, Grindrod SA;
+    - '(b) Confidential Information shall not include any information, however designated, that:'
+    source: ContractNLI hypothesis nda-12
+    presence_rate:
+      ContractNLI NDAs (mentioned): 0.6194
+requirements:
+  NDA:
+    US:
+      expected: &id001
+      - parties
+      - agreement_date
+      - effective_date
+      - governing_law
+      - expiration_date
+      - anti_assignment
+      - nda_limited_use
+      - nda_sharing_with_third_parties
+      - nda_sharing_with_employees
+      - nda_none_inclusion_of_non_technical_information
+      - nda_permissible_acquirement_of_similar_information
+      - nda_no_licensing
+      - nda_survival_of_obligations
+      - nda_permissible_post_agreement_possession
+      - nda_notice_on_compelled_disclosure
+      - nda_inclusion_of_verbally_conveyed_information
+      - nda_permissible_development_of_similar_information
+      legal: []
+    UK:
+      expected: *id001
+      legal: []
+    IN:
+      expected: *id001
+      legal: []
+  Service Agreement:
+    US:
+      expected: &id002
+      - parties
+      - agreement_date
+      - expiration_date
+      - governing_law
+      - effective_date
+      - anti_assignment
+      - cap_on_liability
+      - termination_for_convenience
+      legal: []
+    UK:
+      expected: *id002
+      legal: []
+    IN:
+      expected: *id002
+      legal: []
+jurisdictions:
+  US:
+    name: United States (New York)
+    governing_law: laws of the State of New York
+  UK:
+    name: United Kingdom (England and Wales)
+    governing_law: laws of England and Wales
+  IN:
+    name: India
+    governing_law: laws of India
+boilerplate: []

@@ -1,0 +1,6 @@
+__pycache__/
+*.db
+results/
+.pytest_cache/
+bench/cache.sqlite
+*.sqlite-journal

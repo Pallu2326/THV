@@ -1,0 +1,363 @@
+{
+  "threshold": 0.5,
+  "service_cuad": [
+    {
+      "category": "Document Name",
+      "rate": 1.0,
+      "expected": false
+    },
+    {
+      "category": "Parties",
+      "rate": 1.0,
+      "expected": true
+    },
+    {
+      "category": "Agreement Date",
+      "rate": 0.9251700680272109,
+      "expected": true
+    },
+    {
+      "category": "Expiration Date",
+      "rate": 0.8979591836734694,
+      "expected": true
+    },
+    {
+      "category": "Governing Law",
+      "rate": 0.8775510204081632,
+      "expected": true
+    },
+    {
+      "category": "Effective Date",
+      "rate": 0.8231292517006803,
+      "expected": true
+    },
+    {
+      "category": "Anti-Assignment",
+      "rate": 0.7551020408163265,
+      "expected": true
+    },
+    {
+      "category": "Cap On Liability",
+      "rate": 0.5918367346938775,
+      "expected": true
+    },
+    {
+      "category": "Termination For Convenience",
+      "rate": 0.5306122448979592,
+      "expected": true
+    },
+    {
+      "category": "Audit Rights",
+      "rate": 0.4013605442176871,
+      "expected": false
+    },
+    {
+      "category": "License Grant",
+      "rate": 0.4013605442176871,
+      "expected": false
+    },
+    {
+      "category": "Renewal Term",
+      "rate": 0.3877551020408163,
+      "expected": false
+    },
+    {
+      "category": "Post-Termination Services",
+      "rate": 0.3469387755102041,
+      "expected": false
+    },
+    {
+      "category": "Insurance",
+      "rate": 0.3333333333333333,
+      "expected": false
+    },
+    {
+      "category": "Ip Ownership Assignment",
+      "rate": 0.2925170068027211,
+      "expected": false
+    },
+    {
+      "category": "Notice Period To Terminate Renewal",
+      "rate": 0.2789115646258503,
+      "expected": false
+    },
+    {
+      "category": "Revenue/Profit Sharing",
+      "rate": 0.25170068027210885,
+      "expected": false
+    },
+    {
+      "category": "Change Of Control",
+      "rate": 0.22448979591836735,
+      "expected": false
+    },
+    {
+      "category": "Uncapped Liability",
+      "rate": 0.22448979591836735,
+      "expected": false
+    },
+    {
+      "category": "Minimum Commitment",
+      "rate": 0.21768707482993196,
+      "expected": false
+    },
+    {
+      "category": "Non-Transferable License",
+      "rate": 0.21768707482993196,
+      "expected": false
+    },
+    {
+      "category": "Exclusivity",
+      "rate": 0.20408163265306123,
+      "expected": false
+    },
+    {
+      "category": "Irrevocable Or Perpetual License",
+      "rate": 0.19047619047619047,
+      "expected": false
+    },
+    {
+      "category": "Liquidated Damages",
+      "rate": 0.19047619047619047,
+      "expected": false
+    },
+    {
+      "category": "Volume Restriction",
+      "rate": 0.17687074829931973,
+      "expected": false
+    },
+    {
+      "category": "Warranty Duration",
+      "rate": 0.17006802721088435,
+      "expected": false
+    },
+    {
+      "category": "Non-Compete",
+      "rate": 0.16326530612244897,
+      "expected": false
+    },
+    {
+      "category": "No-Solicit Of Employees",
+      "rate": 0.1564625850340136,
+      "expected": false
+    },
+    {
+      "category": "Rofr/Rofo/Rofn",
+      "rate": 0.12244897959183673,
+      "expected": false
+    },
+    {
+      "category": "Joint Ip Ownership",
+      "rate": 0.11564625850340136,
+      "expected": false
+    },
+    {
+      "category": "Covenant Not To Sue",
+      "rate": 0.10884353741496598,
+      "expected": false
+    },
+    {
+      "category": "Competitive Restriction Exception",
+      "rate": 0.09523809523809523,
+      "expected": false
+    },
+    {
+      "category": "Affiliate License-Licensee",
+      "rate": 0.08843537414965986,
+      "expected": false
+    },
+    {
+      "category": "No-Solicit Of Customers",
+      "rate": 0.06802721088435375,
+      "expected": false
+    },
+    {
+      "category": "Source Code Escrow",
+      "rate": 0.06802721088435375,
+      "expected": false
+    },
+    {
+      "category": "Third Party Beneficiary",
+      "rate": 0.05442176870748299,
+      "expected": false
+    },
+    {
+      "category": "Price Restrictions",
+      "rate": 0.047619047619047616,
+      "expected": false
+    },
+    {
+      "category": "Affiliate License-Licensor",
+      "rate": 0.034013605442176874,
+      "expected": false
+    },
+    {
+      "category": "Unlimited/All-You-Can-Eat-License",
+      "rate": 0.034013605442176874,
+      "expected": false
+    },
+    {
+      "category": "Non-Disparagement",
+      "rate": 0.027210884353741496,
+      "expected": false
+    },
+    {
+      "category": "Most Favored Nation",
+      "rate": 0.02040816326530612,
+      "expected": false
+    }
+  ],
+  "nda_cnli": [
+    {
+      "hypothesis": "nda-4",
+      "name": "Limited use",
+      "mentioned": 0.8797364085667215,
+      "entailed": 0.8517298187808896,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-7",
+      "name": "Sharing with third-parties",
+      "mentioned": 0.8649093904448105,
+      "entailed": 0.6177924217462932,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-5",
+      "name": "Sharing with employees",
+      "mentioned": 0.8369028006589786,
+      "entailed": 0.8105436573311368,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-2",
+      "name": "None-inclusion of non-technical information",
+      "mentioned": 0.7841845140032949,
+      "entailed": 0.057660626029654036,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-13",
+      "name": "Permissible acquirement of similar information",
+      "mentioned": 0.7479406919275123,
+      "entailed": 0.7479406919275123,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-15",
+      "name": "No licensing",
+      "mentioned": 0.7446457990115322,
+      "entailed": 0.7446457990115322,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-19",
+      "name": "Survival of obligations",
+      "mentioned": 0.7199341021416804,
+      "entailed": 0.6952224052718287,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-20",
+      "name": "Permissible post-agreement possession",
+      "mentioned": 0.6589785831960461,
+      "entailed": 0.2701812191103789,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-8",
+      "name": "Notice on compelled disclosure",
+      "mentioned": 0.6556836902800659,
+      "entailed": 0.6556836902800659,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-3",
+      "name": "Inclusion of verbally conveyed information",
+      "mentioned": 0.6507413509060955,
+      "entailed": 0.6392092257001647,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-12",
+      "name": "Permissible development of similar information",
+      "mentioned": 0.6194398682042833,
+      "entailed": 0.6194398682042833,
+      "expected": true
+    },
+    {
+      "hypothesis": "nda-1",
+      "name": "Explicit identification",
+      "mentioned": 0.48105436573311366,
+      "entailed": 0.22075782537067545,
+      "expected": false
+    },
+    {
+      "hypothesis": "nda-16",
+      "name": "Return of confidential information",
+      "mentioned": 0.40197693574958815,
+      "entailed": 0.3953871499176277,
+      "expected": false
+    },
+    {
+      "hypothesis": "nda-10",
+      "name": "Confidentiality of Agreement",
+      "mentioned": 0.38879736408566723,
+      "entailed": 0.385502471169687,
+      "expected": false
+    },
+    {
+      "hypothesis": "nda-17",
+      "name": "Permissible copy",
+      "mentioned": 0.38385502471169686,
+      "entailed": 0.2042833607907743,
+      "expected": false
+    },
+    {
+      "hypothesis": "nda-18",
+      "name": "No solicitation",
+      "mentioned": 0.21746293245469522,
+      "entailed": 0.21746293245469522,
+      "expected": false
+    },
+    {
+      "hypothesis": "nda-11",
+      "name": "No reverse engineering",
+      "mentioned": 0.13344316309719934,
+      "entailed": 0.13179571663920922,
+      "expected": false
+    }
+  ],
+  "nda_cuad_general": [
+    {
+      "category": "Parties",
+      "rate": 0.9980392156862745,
+      "expected": true
+    },
+    {
+      "category": "Agreement Date",
+      "rate": 0.9215686274509803,
+      "expected": true
+    },
+    {
+      "category": "Effective Date",
+      "rate": 0.7647058823529411,
+      "expected": true
+    },
+    {
+      "category": "Governing Law",
+      "rate": 0.8568627450980392,
+      "expected": true
+    },
+    {
+      "category": "Expiration Date",
+      "rate": 0.8098039215686275,
+      "expected": true
+    },
+    {
+      "category": "Anti-Assignment",
+      "rate": 0.7333333333333333,
+      "expected": true
+    }
+  ]
+}

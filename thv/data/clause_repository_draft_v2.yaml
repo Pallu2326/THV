@@ -1,0 +1,461 @@
+version: 2
+status: DRAFT - AI-assisted, not yet validated by a lawyer
+categories:
+  parties:
+    name: Parties
+    canonical: The agreement identifies each contracting party by its correct full legal name and, where
+      relevant, entity type, registration details and address. It also identifies the capacity and authority
+      of each signatory where appropriate.
+    template: Identify each party accurately using its full legal name, legal form and registered or principal
+      address. Include registration details and signatory capacity where relevant.
+    trigger: always
+    draft_note: Core identification of the contracting parties is fundamental to identifying who is bound.
+      Ensure the correct legal entity and signatory authority are checked.
+  effective_date:
+    name: Effective Date
+    canonical: The agreement states when it is signed or becomes effective and, if different, the date
+      on which performance obligations commence. The term is stated where the parties have agreed a fixed
+      duration.
+    template: State the execution date and commencement/effective date clearly, distinguishing them if
+      different. State the term only where agreed; do not invent a fixed expiry date.
+    trigger: always
+    draft_note: An express effective-date clause is useful but is not universally a legal prerequisite
+      to contract formation. The date may be established by execution, conduct or other evidence; therefore
+      marked No as a universal mandatory clause.
+  confidentiality:
+    name: Confidentiality
+    canonical: The receiving party must protect defined confidential information, use it only for the
+      permitted purpose, restrict access to persons with a need to know, and disclose it only as permitted.
+      The clause should address exclusions, compelled disclosure, security, return or destruction, and
+      survival.
+    template: Define confidential information and permitted purpose; include customary exclusions, permitted
+      disclosures, reasonable safeguards, compelled-disclosure procedure, return/destruction and an appropriate
+      survival period.
+    trigger: always
+    draft_note: Confidentiality is central to an NDA. For service and employment contracts it is commercially
+      common and often advisable, but not universally a statutory prerequisite. Separate confidentiality
+      obligations may arise from law or another agreement.
+  payment:
+    name: Payment Terms
+    canonical: The agreement states the applicable fees or remuneration, currency, invoicing and payment
+      dates, taxes, approved expenses and any applicable late-payment consequences.
+    template: Specify the amount or calculation method, currency, invoice requirements, due dates, applicable
+      taxes, approved expenses and lawful late-payment consequences. Do not invent commercial figures.
+    trigger: always
+    draft_note: For employment, do not score this generic Payment Terms row separately. Salary/pay particulars
+      are assessed once in the consolidated Remuneration and Benefits item (see row 19) within the written
+      particulars framework. For service agreements, payment/consideration is a core expected term; whether
+      its form is legally required depends on contract facts and applicable law.
+  liability:
+    name: Liability
+    canonical: The agreement allocates risk through any agreed liability cap, exclusions, carve-outs and
+      indemnities. The clause should be internally consistent and should not purport to exclude liabilities
+      that cannot lawfully be excluded.
+    template: Draft proportionate liability provisions, clearly distinguishing caps, excluded loss, indemnities
+      and carve-outs. Preserve non-excludable statutory liabilities and flag any jurisdiction-specific
+      enforceability issue.
+    trigger: always
+    draft_note: A negotiated limitation-of-liability clause is not universally required for validity.
+      Statutory liability and restrictions on exclusions continue to apply.
+  termination:
+    name: Termination
+    canonical: The agreement states any agreed termination rights, including termination for material
+      breach, insolvency or convenience where negotiated, applicable notice and cure periods, and the
+      consequences of termination.
+    template: Set out agreed termination events, notice and cure periods, any termination-for-convenience
+      right, accrued payment obligations, handover and provisions that survive. Do not imply a right that
+      the parties have not agreed.
+    trigger: always
+    draft_note: A bespoke termination clause is not universally required. Statutory termination rights
+      and default rules may apply even if the contract is silent.
+  governing_law:
+    name: Governing Law
+    canonical: The agreement expressly identifies the governing law, if the parties choose to do so. A
+      governing-law clause is distinct from a jurisdiction or dispute-resolution clause.
+    template: Use the selected governing-law wording exactly. Do not confuse governing law with the courts,
+      arbitral seat or dispute-resolution mechanism.
+    trigger: always
+    draft_note: A governing-law clause is not a universal validity requirement. Conflict-of-laws rules
+      may determine applicable law if the contract is silent.
+  ip:
+    name: Intellectual Property Rights
+    canonical: The agreement allocates ownership of newly created work product and addresses licences
+      or permitted use of pre-existing materials, third-party materials and deliverables, where relevant.
+    template: Identify background IP and newly created IP separately; state ownership, assignment formalities,
+      licences, permitted use and treatment of third-party materials. Do not assume ownership transfers
+      without express terms.
+    trigger: ip_created
+    draft_note: 'Conditional: expected where services create, modify, deliver or license IP/work product;
+      not expected where no relevant IP issue arises. | An IP clause is important where work product or
+      IP is created or licensed, but it is not universally mandatory. Ownership may be governed by statute
+      and facts if the contract is silent.'
+  dispute_resolution:
+    name: Dispute Resolution
+    canonical: The agreement states the agreed process for resolving disputes, which may include negotiation,
+      mediation, arbitration or court proceedings, and identifies the forum, courts or arbitral seat where
+      applicable.
+    template: Record the parties' chosen dispute process and specify the competent courts or arbitral
+      institution, seat, venue and language where relevant. Do not add arbitration by default.
+    trigger: always
+    draft_note: A bespoke dispute-resolution clause is not universally mandatory. Court jurisdiction and
+      procedural rules may apply by default.
+  force_majeure:
+    name: Force Majeure
+    canonical: The agreement may allocate the consequences of events beyond a party's reasonable control,
+      including notice, mitigation, suspension and termination rights. The clause does not automatically
+      excuse every failure to perform.
+    template: If agreed, define qualifying events, exclusions, prompt notice, mitigation, suspension and
+      a long-stop termination right. Avoid treating lack of funds or ordinary commercial difficulty as
+      force majeure.
+    trigger: always
+    draft_note: 'Conditional: normally useful in service contracts with meaningful delivery/dependency
+      risk; not a universal requirement. | Force majeure wording is optional and allocates risk; doctrines
+      and default remedies differ by jurisdiction. It should not be marked mandatory for every contract.'
+    decide: Draft note calls this conditional ('meaningful delivery risk') but no trigger is defined;
+      it is treated as always applying to service agreements.
+  data_protection:
+    name: Data Protection
+    canonical: Where personal data is processed, the parties comply with applicable data-protection law
+      and allocate relevant responsibilities, including lawful basis, purpose, security, retention, rights
+      requests, breach response and any required processor terms.
+    template: Assess whether personal data is processed and identify each party's role. Include required
+      data-processing terms, security, breach notification, retention, rights assistance and cross-border
+      transfer provisions as applicable.
+    trigger: personal_data
+    draft_note: 'Conditional: only treat as expected where personal data is processed and the parties’
+      roles make contractual allocation appropriate; legally required data-processing terms remain a separate
+      compliance check. | Data-protection compliance may be legally required whenever personal data is
+      processed, but a standalone data-protection clause is not mandatory in every contract. A separate
+      data-processing agreement or prescribed terms may be required depending on roles and facts.'
+  notice_period:
+    name: Notice Period
+    canonical: For employment, the agreement or accompanying written particulars state the applicable
+      notice entitlement and any payment in lieu arrangement, subject to statutory minimums and other
+      applicable employment protections.
+    template: State contractual notice and any payment-in-lieu provision without reducing statutory minimum
+      rights. Check the applicable Indian central/state/sectoral law or UK statutory requirements.
+    trigger: always
+    draft_note: Employment notice rights/minimums apply under relevant law. The contract or written particulars
+      should accurately state the applicable notice terms; exact requirements depend on jurisdiction,
+      worker category, service and applicable legislation.
+  written_terms:
+    name: Written Employment Particulars (Consolidated)
+    canonical: One consolidated written employment particulars/appointment information provision or clearly
+      incorporated set of documents records all particulars required by applicable law. It includes role,
+      commencement, workplace, remuneration and pay frequency, working hours and pattern, rest/leave,
+      benefits and notice as applicable.
+    template: Create one consolidated particulars checklist and verify each applicable statutory item.
+      Information may appear across the agreement and expressly incorporated schedules/policies if legally
+      permitted; avoid duplicate scoring of pay and working-time subtopics.
+    trigger: always
+    draft_note: 'Single scored employment particulars item. It absorbs rows 18 and 19 for scoring purposes.
+      The applicable statutory list and timing depend on jurisdiction, worker status and Indian state/sector/establishment.
+      | MERGED SCORING ITEM: This is the single Written Employment Particulars item. It subsumes the employment
+      details in Working Time and Leave (row 18), including hours, work pattern and leave, and the pay/remuneration
+      particulars in row 19. Score once only. UK written-particulars duties apply according to statutory
+      worker/employee status; Indian requirements depend on applicable central/state/sectoral law and
+      establishment.'
+  scope_deliverables:
+    name: Scope and Deliverables
+    canonical: The service agreement identifies the services to be performed, deliverables, milestones,
+      service levels and any agreed acceptance criteria.
+    template: Describe the services, deliverables, milestones, dependencies and acceptance process precisely.
+      Use schedules where needed; do not invent scope or service levels.
+    trigger: always
+    draft_note: A sufficiently certain description of the bargain is important for service contracts,
+      but a separately labelled scope clause is not a universal statutory formality. | A sufficiently
+      certain description of the bargain is important for service contracts, but a separately labelled
+      scope clause is not a universal statutory formality.
+  expenses_tax:
+    name: Taxes and Expenses
+    canonical: The agreement allocates responsibility for applicable taxes, withholding, invoicing and
+      reimbursement of authorised expenses.
+    template: State tax treatment, withholding responsibilities, invoice requirements and pre-approved
+      reimbursable expenses, subject to applicable law.
+    trigger: always
+    draft_note: Useful commercial allocation for services; not a universally mandatory standalone clause.
+      Tax obligations arise by law irrespective of wording. | Useful commercial allocation for services;
+      not a universally mandatory standalone clause. Tax obligations arise by law irrespective of wording.
+  authority_capacity:
+    name: Authority and Capacity
+    canonical: Each party represents, to the extent agreed, that it has capacity and authority to enter
+      into and perform the agreement.
+    template: Include proportionate authority and capacity assurances where appropriate. Avoid absolute
+      warranties unsupported by due diligence.
+    trigger: always
+    draft_note: Common risk-management wording, not a universal legal requirement. Corporate authority
+      and capacity rules apply independently. | Common risk-management wording, not a universal legal
+      requirement. Corporate authority and capacity rules apply independently.
+  working_time_leave:
+    name: Working Time and Leave
+    canonical: Working hours, work pattern, rest periods, overtime treatment and leave entitlements are
+      recorded as components of the consolidated Written Employment Particulars item (row 14), to the
+      extent required by applicable law.
+    template: Detect hours, work pattern, rest, overtime and leave as subtopics of Written Employment
+      Particulars (row 14). Do not create a second completeness score for this content.
+    trigger: always
+    draft_note: Subsumed into row 14 to prevent double-counting. | Do not score separately for employment.
+      Working hours, work pattern, rest and leave are included in the consolidated Written Employment
+      Particulars item (row 14). Retain as a subtopic in clause detection only.
+    decide: 'Draft is internally inconsistent: marked legally required for employment, but its note says
+      it is merged into Written Employment Particulars and should not be scored separately.'
+  remuneration_benefits:
+    name: Remuneration and Benefits
+    canonical: Salary or wages, pay frequency, allowances, benefits and lawful deductions are recorded
+      as components of the consolidated Written Employment Particulars item (row 14), with statutory entitlements
+      preserved.
+    template: Detect salary, pay frequency, allowances, benefits and lawful deductions as subtopics of
+      Written Employment Particulars (row 14). Do not score a second time.
+    trigger: always
+    draft_note: Subsumed into row 14 to prevent double-counting. | Do not score separately for employment.
+      Salary, pay frequency, allowances, benefits and deductions are included in the consolidated Written
+      Employment Particulars item (row 14). Retain as a subtopic in clause detection only.
+    decide: 'Draft is internally inconsistent: marked legally required for employment, but its note says
+      it is merged into Written Employment Particulars and should not be scored separately.'
+  probation:
+    name: Probation
+    canonical: Where agreed, the employment terms state the probation period, assessment process and any
+      applicable confirmation or extension arrangements.
+    template: Include a probation period only if agreed and lawful; state duration, assessment, extension
+      and notice consequences clearly.
+    trigger: probation_agreed
+    draft_note: 'Conditional: include and score only if probation is actually agreed. | Probation is not
+      universally required and must not displace statutory rights or protections.'
+  independent_status:
+    name: Independent Contractor Status
+    canonical: Where the parties intend a genuine independent-contractor relationship, the service agreement
+      records the intended status and the practical allocation of control, tax and employment responsibilities.
+    template: Describe the intended independent-contractor relationship accurately, but ensure the actual
+      working arrangement matches it. A label alone does not determine legal status.
+    trigger: independent_contractor
+    draft_note: 'Conditional: include only where the arrangement is genuinely intended to be an independent-contractor
+      engagement; contractual label does not determine status. | Useful in some service arrangements but
+      not mandatory. Legal status is determined by the applicable legal tests and actual relationship,
+      not merely the contract label.'
+  compliance_law:
+    name: Legal and Regulatory Compliance
+    canonical: The parties undertake to comply with laws and regulatory requirements applicable to their
+      respective performance under the agreement.
+    template: Limit the undertaking to laws applicable to the relevant party, services and performance.
+      Add specific regulatory obligations only where relevant.
+    trigger: always
+    draft_note: A general compliance clause is prudent but not a universal validity requirement. Specific
+      statutory duties apply regardless of whether repeated in the contract. | A general compliance clause
+      is prudent but not a universal validity requirement. Specific statutory duties apply regardless
+      of whether repeated in the contract.
+  return_or_destruction_of_information:
+    name: Return or Destruction of Information
+    canonical: On termination or on request, the receiving party shall promptly return or destroy all
+      confidential information and copies, and certify the destruction in writing, except copies required
+      to be retained by law.
+    template: Require return or destruction of confidential information on request or termination, with
+      written certification and a legal-retention exception.
+    trigger: always
+    draft_note: Proposed in an alternative AI draft. New clause. Standard and expected in NDAs; for service
+      agreements it is covered by the Termination clause.
+    candidate: true
+  remedies_and_injunctive_relief:
+    name: Remedies and Injunctive Relief
+    canonical: The parties acknowledge that damages may not be an adequate remedy for breach of the confidentiality
+      obligations and that the disclosing party is entitled to seek injunctive relief or specific performance
+      in addition to other remedies.
+    template: State that damages may be inadequate and the disclosing party may seek injunctions or specific
+      performance.
+    trigger: always
+    draft_note: 'Proposed in an alternative AI draft. New clause. Strongly recommended for NDAs (damages
+      are often inadequate). India: Specific Relief Act 1963; England: equitable injunctions. Recommended
+      rather than strictly compulsory.'
+    candidate: true
+  job_title_and_duties:
+    name: Job Title and Duties
+    canonical: The employee is employed in the stated position and shall perform the duties reasonably
+      assigned, reporting to the stated manager.
+    template: State the job title or designation, a brief description of duties and reporting line.
+    trigger: always
+    draft_note: 'Proposed in an alternative AI draft. New clause. UK: job title or brief description required
+      by s.1(4)(f) ERA. India: designation is expected in the appointment letter.'
+    candidate: true
+  disciplinary_and_grievance_procedure:
+    name: Disciplinary and Grievance Procedure
+    canonical: The disciplinary rules and grievance procedure applicable to the employee, or where they
+      can be found, and the person to whom the employee may apply in case of a grievance.
+    template: Refer to the disciplinary rules and grievance procedure and name the person to whom grievances
+      are raised.
+    trigger: always
+    draft_note: 'Proposed in an alternative AI draft. New clause. UK: s.3 ERA requires a note on disciplinary
+      rules and grievance procedure (may refer to a separate document). Not mandatory in the contract
+      in India.'
+    candidate: true
+  restrictive_covenants:
+    name: Restrictive Covenants
+    canonical: After the employment ends, the employee shall not solicit clients or employees of the employer
+      for the stated reasonable period.
+    template: For UK only, include reasonable non-solicitation (and if requested non-compete) limited
+      in time and scope; for India, do NOT include a post-employment non-compete (void under s.27 Indian
+      Contract Act); confidentiality and non-solicitation only.
+    trigger: always
+    draft_note: 'Proposed in an alternative AI draft. New clause for drafting accuracy, not mandatory.
+      IMPORTANT: post-employment non-competes are void in India (s.27 Indian Contract Act 1872); the AI
+      must NOT draft one for IN employment contracts. In the UK, they are enforceable only if reasonable.'
+    candidate: true
+    decide: 'Check: the draft states post-employment non-competes are void in India (s.27 Indian Contract
+      Act 1872).'
+requirements:
+  NDA:
+    IN:
+      expected:
+      - parties
+      - effective_date
+      - confidentiality
+      - liability
+      - termination
+      - governing_law
+      - dispute_resolution
+      legal:
+      - parties
+      - confidentiality
+    UK:
+      expected:
+      - parties
+      - effective_date
+      - confidentiality
+      - liability
+      - termination
+      - governing_law
+      - dispute_resolution
+      legal:
+      - parties
+      - confidentiality
+  Service Agreement:
+    IN:
+      expected:
+      - parties
+      - effective_date
+      - confidentiality
+      - payment
+      - liability
+      - termination
+      - governing_law
+      - ip
+      - dispute_resolution
+      - force_majeure
+      - data_protection
+      - scope_deliverables
+      - expenses_tax
+      - authority_capacity
+      - independent_status
+      - compliance_law
+      legal:
+      - parties
+      - payment
+      - scope_deliverables
+    UK:
+      expected:
+      - parties
+      - effective_date
+      - confidentiality
+      - payment
+      - liability
+      - termination
+      - governing_law
+      - ip
+      - dispute_resolution
+      - force_majeure
+      - data_protection
+      - scope_deliverables
+      - expenses_tax
+      - authority_capacity
+      - independent_status
+      - compliance_law
+      legal:
+      - parties
+      - payment
+      - scope_deliverables
+  Employment Contract:
+    IN:
+      expected:
+      - parties
+      - effective_date
+      - confidentiality
+      - termination
+      - governing_law
+      - dispute_resolution
+      - data_protection
+      - notice_period
+      - written_terms
+      - probation
+      - compliance_law
+      legal:
+      - parties
+      - notice_period
+      - written_terms
+      - working_time_leave
+      - remuneration_benefits
+    UK:
+      expected:
+      - parties
+      - effective_date
+      - confidentiality
+      - termination
+      - governing_law
+      - dispute_resolution
+      - data_protection
+      - notice_period
+      - written_terms
+      - probation
+      - compliance_law
+      legal:
+      - parties
+      - notice_period
+      - written_terms
+      - working_time_leave
+      - remuneration_benefits
+candidates:
+- return_or_destruction_of_information
+- remedies_and_injunctive_relief
+- job_title_and_duties
+- disciplinary_and_grievance_procedure
+- restrictive_covenants
+jurisdictions:
+  IN:
+    name: India
+    governing_law: laws of India
+  UK:
+    name: United Kingdom (England and Wales)
+    governing_law: laws of England and Wales
+boilerplate:
+- If any provision of this agreement is held invalid or unenforceable, the remaining provisions shall
+  remain in full force and effect, to the extent permitted by applicable law.
+- This agreement may be executed in counterparts, each of which is deemed an original, and all of which
+  together constitute one instrument. Electronic signatures may be used to the extent permitted by applicable
+  law.
+- This agreement constitutes the entire agreement between the parties concerning its subject matter and
+  supersedes prior agreements and understandings concerning that subject matter, subject to any express
+  exceptions set out in this agreement.
+- No amendment to this agreement is effective unless made in writing and signed by or on behalf of each
+  party, except where applicable law permits otherwise.
+- A failure or delay by a party to exercise a right or remedy does not operate as a waiver of that right
+  or remedy.
+- Notices under this agreement must be in writing and delivered by the agreed methods to the postal or
+  email addresses notified by each party for that purpose. A notice is deemed received in accordance with
+  the agreed delivery rules.
+- Neither party may assign or transfer this agreement or any material right or obligation under it without
+  the other party's prior written consent, except for any expressly permitted intra-group or business-transfer
+  assignment.
+- Headings are for convenience only and do not affect the interpretation of this agreement.
+- Nothing in this agreement creates a partnership, joint venture, agency or employment relationship between
+  the parties, except to the extent the relationship is expressly an employment relationship.
+boilerplate_dropped:
+- IN WITNESS WHEREOF, the parties have executed this agreement as of the effective date.
+boilerplate_candidates:
+- A person who is not a party to this agreement has no right under the Contracts (Rights of Third Parties)
+  Act 1999 to enforce any of its terms.
+- Each party shall bear its own costs in connection with the negotiation and execution of this agreement,
+  and stamp duty shall be borne by the party stated.
+- Any provision which by its nature is intended to survive termination or expiry of this agreement shall
+  survive.
+- Each party shall do and execute all further acts and documents reasonably required to give full effect
+  to this agreement.
+- In this agreement, headings, the singular and plural, and references to statutes as amended or re-enacted
+  shall be interpreted accordingly.
+- This agreement is executed in English, and the English version shall prevail over any translation.

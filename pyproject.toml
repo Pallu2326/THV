@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thv"
+version = "0.1.0"
+description = "Trust-aware Human-in-the-loop Verification for LLM legal contract generation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pyyaml>=6", "flask>=3", "openpyxl>=3.1", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+models = ["sentence-transformers>=2.7", "torch>=2.1"]
+rag = ["faiss-cpu>=1.7"]
+hf = ["transformers>=4.40", "accelerate>=0.30"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+thv = "thv.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["thv*"]
+
+[tool.setuptools.package-data]
+thv = ["data/*.yaml", "data/*.md", "data/*.json", "paper_template/*"]

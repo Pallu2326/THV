@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------
+% Fresh paper: verification-guided LLM contract drafting, evaluated on
+% lawyer-annotated public benchmarks. All result numbers come from
+% generated/macros.tex and generated/tables, produced by `thv paper-assets`.
+% Write interpretation only where marked TODO, and only from those numbers.
+% ---------------------------------------------------------------
+\usepackage[top=1.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{authblk}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[expansion=false]{microtype}
+\usepackage[section]{placeins}   % keep tables and figures inside their section
+\setlength{\emergencystretch}{3em}
+
+% ---- generated numbers -----------------------------------------
+\IfFileExists{generated/macros.tex}{\input{generated/macros.tex}}{\newif\ifTHVnotresults\THVnotresultsfalse}
+% \val{Name}: prints a generated number, or a red marker if it does not exist yet
+\newcommand{\val}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textcolor{red}{\textbf{[\detokenize{#1}?]}}\fi}
+\newcommand{\gentable}[1]{\IfFileExists{generated/tables/#1.tex}{\input{generated/tables/#1.tex}}%
+  {\begin{center}\fbox{\textcolor{red}{Table \texttt{\detokenize{#1}} not generated yet: run \texttt{thv paper-assets}}}\end{center}}}
+\newcommand{\genfigure}[3]{\begin{figure}[!ht]\centering
+  \IfFileExists{generated/figures/#1.pdf}{\includegraphics[width=#3]{generated/figures/#1.pdf}}%
+  {\fbox{\textcolor{red}{Figure \texttt{\detokenize{#1}} not generated yet}}}\caption{#2}\label{fig:#1}\end{figure}}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Verification-Guided LLM Contract Drafting: Data-Derived Clause Requirements and Hallucination Screening Evaluated on Lawyer-Annotated Benchmarks}
+
+\author[1]{Pallavi KV\thanks{Corresponding author. E-mail: \href{mailto:pallavi.vishwanath@gmail.com}{pallavi.vishwanath@gmail.com}}}
+\author[2]{Bhagyashri R. Hanji\thanks{E-mail: \href{mailto:bhagyashri@gat.ac.in}{bhagyashri@gat.ac.in}}}
+\affil[1]{Department of Computer Science and Engineering, Global Academy of Technology and Visvesvaraya Technological University, Belagavi -- 590018, India}
+\affil[2]{Global Academy of Technology and Visvesvaraya Technological University, Belagavi -- 590018, India}
+\date{}
+
+\begin{document}
+\maketitle
+
+\ifTHVnotresults
+\begin{center}\fcolorbox{red}{red!8}{\parbox{0.92\linewidth}{\centering\color{red}\bfseries
+These numbers come from a pipeline test (stand-in models or a limited run). They are NOT results.
+Re-run \texttt{thv bench} with the real models on the full datasets, then \texttt{thv paper-assets}.}}\end{center}
+\fi
+
+\begin{abstract}
+Large language models (LLMs) can draft contracts fluently, but their drafts may omit clauses that practitioners routinely expect and may contain statements that are not supported by the client's instructions. We study a verification-guided drafting framework in which an LLM is conditioned on an explicit list of expected clauses, and its output is checked by two automatic components: a clause verifier that tests whether each expected clause is present, and a support scorer that flags statements not grounded in the requirement document. Instead of relying on an ad hoc clause list, we derive the expected clauses from clause prevalence in two lawyer-annotated public corpora: a clause is expected for a contract type when it appears in at least \val{THVThreshold}\% of real contracts of that type, giving \val{THVNExpectedNDA} expected clauses for non-disclosure agreements (from ContractNLI) and \val{THVNExpectedService} for service agreements (from CUAD). We evaluate each component against expert labels on held-out test splits, with trivial baselines and bootstrap confidence intervals. On the CUAD test split (\val{THVVerNTest} contracts), the clause verifier selected on development data reaches an F1 of \val{THVVerDescriptionOnlyPerCategoryThresholdsFone}\% (always predicting ``present'': \val{THVVerAlwaysPresentTrivialBaselineFone}\%), with per-category thresholds improving markedly over a single global threshold. On the ContractNLI test split (\val{THVSupNTest} NDAs), the support scorer separates entailed from non-entailed statements with an AUROC of \val{THVSupCombinedAlphaAuroc}; adding natural language inference reduces the share of contradicted statements accepted as supported from \val{THVSupSimilarityOnlyAlphaContra}\% to \val{THVSupCombinedAlphaContra}\%. \TODO{one sentence on the generation study, from Table~\ref{tab:generation} only; do not claim more than the confidence intervals support.} All code, derived clause lists and evaluation scripts are released.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Large Language Models; Contract Drafting; Clause Verification; Hallucination Detection; Natural Language Inference; Legal NLP
+
+% =========================================================
+\section{Introduction}
+\label{sec:intro}
+
+Contract drafting is time-consuming, and LLMs are increasingly used to produce first drafts \cite{brown2020language, ouyang2022training, touvron2023llama}. Recent work shows that LLMs hold substantial legal knowledge \cite{katz2024gpt4, guha2024legalbench}, yet they also hallucinate in legal settings at high rates \cite{dahl2024large, ji2023survey, huang2024survey}. For a contract, two failure modes matter most: \emph{omission}, where a clause a practitioner would expect is missing, and \emph{unsupported content}, where the draft asserts specifics (names, amounts, obligations) that the client never stated.
+
+Existing mitigations address these only partly. Retrieval augmentation grounds generation in documents but does not check that the output is complete \cite{lewis2020retrieval}. Post-hoc hallucination detectors such as SelfCheckGPT \cite{manakul2023selfcheckgpt} and FActScore \cite{min2023factscore} check factual support but not structural completeness. Moreover, evaluating completeness requires a definition of which clauses a contract should contain, and that definition is usually written by the authors themselves.
+
+This paper makes four contributions:
+\begin{itemize}
+  \item A verification-guided drafting framework that aligns generation and verification: the same list of expected clauses conditions the LLM prompt and drives an automatic clause verifier, while a support scorer screens each generated statement against the requirement document.
+  \item A reproducible, data-derived definition of expected clauses based on clause prevalence in lawyer-annotated public corpora (CUAD \cite{hendrycks2021cuad} and ContractNLI \cite{koreeda2021contractnli}), instead of a hand-written list.
+  \item An evaluation of each verification component against expert labels on held-out test splits, including ablations of the clause representation, the decision threshold and the scoring function.
+  \item An automatic comparison of drafts generated with and without the framework, reported with bootstrap confidence intervals and corrected significance tests.
+\end{itemize}
+
+We deliberately do not claim expert approval of generated contracts: no lawyer reviewed the drafts in this study. Human review is part of the intended deployment (Section~\ref{sec:hitl}) and is left to future work.
+
+% =========================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Legal NLP and LLMs.} Early legal NLP focused on classification and prediction \cite{aletras2016predicting}; domain-adapted encoders and benchmarks followed \cite{chalkidis2020legalbert, chalkidis2022lexglue}. LLM-era work evaluates legal reasoning \cite{katz2024gpt4, guha2024legalbench} and builds legal assistants \cite{cui2023chatlaw}, and prompt design has been shown to matter for legal tasks \cite{trautmann2022legal, yu2022legal}.
+
+\paragraph{Contract datasets.} CUAD \cite{hendrycks2021cuad} provides 510 commercial contracts with expert annotations for 41 clause categories, and ContractNLI \cite{koreeda2021contractnli} provides 607 NDAs annotated for whether 17 hypotheses are entailed, contradicted or not mentioned, with evidence spans. Both were built for contract \emph{review}; we use them to define and to test the verification steps of contract \emph{drafting}.
+
+\paragraph{Hallucination detection.} Surveys catalogue hallucination causes and mitigations \cite{ji2023survey, huang2024survey}. Detection approaches include self-consistency \cite{manakul2023selfcheckgpt}, atomic-fact verification \cite{min2023factscore} and LLM-as-judge evaluation \cite{liu2023geval, zheng2023judging}; refinement loops use feedback to revise outputs \cite{madaan2023selfrefine}. Legal hallucinations are documented at scale by \cite{dahl2024large}.
+
+\paragraph{Auditing and human oversight.} Auditing frameworks for LLMs recommend human review of outputs in high-stakes use \cite{mokander2024auditing, bommasani2021opportunities}. Our framework is designed to support such review by narrowing it to flagged items, but this study evaluates only the automatic components.
+
+\TODO{Add 3--5 recent (2024--2026) papers on LLM contract drafting or legal hallucination; verify each citation against the publisher's page.}
+
+% =========================================================
+\section{Framework}
+\label{sec:framework}
+
+Let $R$ be a requirement document, $C$ a contract type and $J$ a jurisdiction. The framework produces a draft $G$, a verification report $V$ and a hallucination report $H$ (Algorithm~\ref{alg:framework}).
+
+\subsection{Data-derived clause requirements}
+\label{sec:derive}
+For each contract type we derive the set $\mathcal{M}_C$ of expected clauses from a lawyer-annotated corpus $\mathcal{D}_C$:
+\begin{equation}
+\mathcal{M}_C = \Bigl\{\, m \;:\; \frac{1}{|\mathcal{D}_C|}\sum_{d\in\mathcal{D}_C} \mathbb{1}[\,m \text{ is annotated in } d\,] \;\ge\; \theta \Bigr\},
+\label{eq:prevalence}
+\end{equation}
+with $\theta = \val{THVThreshold}\%$. For service agreements, $\mathcal{D}_C$ is the set of service-type contracts in CUAD (outsourcing, services, consulting, maintenance, hosting, development and transportation agreements) and $m$ ranges over CUAD's clause categories. For NDAs, $m$ ranges over ContractNLI's 17 hypotheses, counting a hypothesis as present when the NDA addresses it (entailed or contradicted); we add general clauses (parties, dates, governing law, assignment) measured over all CUAD contracts. Each clause $m$ is represented by a description $c_m$ and a set of exemplars $X_m$: real annotated clause text drawn only from the training splits. The resulting lists and prevalence values are given in Tables~\ref{tab:prev-service} and~\ref{tab:prev-nda}.
+
+\subsection{Structured prompting}
+The prompt concatenates four blocks:
+\begin{equation}
+P = \phi_{\mathrm{role}}(C,J) \oplus \phi_{\mathrm{req}}(R) \oplus \phi_{\mathrm{clauses}}(\mathcal{M}_C) \oplus \phi_{\mathrm{fmt}},
+\end{equation}
+where $\phi_{\mathrm{clauses}}$ lists the expected clauses with a drafting instruction each and $\phi_{\mathrm{req}}$ instructs the model to use bracketed placeholders instead of inventing missing details. Because the same $\mathcal{M}_C$ drives the verifier, generation is conditioned on exactly the requirements it is later checked against.
+
+\subsection{Clause verifier}
+The draft is segmented into candidate clauses $E=\{e_j\}$ by heading detection, sentence splitting and similarity-based boundary detection. With a sentence encoder $\phi$ \cite{reimers2019sbert} and cosine similarity $\mathrm{sim}$, the score of clause $m$ is
+\begin{equation}
+s_m(G) = \max_{x\in\{c_m\}\cup X_m}\;\max_{e\in E}\;\mathrm{sim}\bigl(\phi(x),\phi(e)\bigr),
+\label{eq:clause-score}
+\end{equation}
+and $m$ is declared present when $s_m(G)\ge\tau_m$. We compare a single global threshold $\tau$ with per-category thresholds $\tau_m$, both tuned on held-out data. The clause coverage score is $\mathrm{CCS}(G)=\frac{100}{|\mathcal{M}_C|}\sum_{m}\mathbb{1}[s_m(G)\ge\tau_m]$, and the soft index $\mathrm{CCI}(G)$ averages $s_m(G)$ over $\mathcal{M}_C$.
+
+\subsection{Support scorer and hallucination screening}
+Both the draft and the requirement document are split into atomic statements $S_G$ and $S_R$. A statement $s\in S_G$ receives the support score
+\begin{equation}
+\mathrm{supp}(s) = \max_{r\in \mathrm{top}_k(s)}\; \mathrm{sim}(s,r)^{\alpha}\cdot p_{\mathrm{NLI}}(\mathrm{entail}\mid r, s)^{1-\alpha},
+\label{eq:support}
+\end{equation}
+where $\mathrm{top}_k(s)$ are the $k$ requirement statements most similar to $s$ and $p_{\mathrm{NLI}}$ comes from a cross-encoder NLI model \cite{he2023debertav3}. Statements with $\mathrm{supp}(s)<\delta$ that do not match a registered boilerplate clause are flagged, and the hallucination rate is $\mathrm{HR}=100\,|H|/|S_G|$.
+
+\subsection{Human review in deployment}
+\label{sec:hitl}
+In deployment, the draft is shown to a lawyer with missing clauses and flagged statements highlighted; a rejection triggers regeneration with the feedback appended to $P$ (at most $T_{\max}$ rounds). This loop is implemented in the released code but is \emph{not} evaluated here.
+
+\begin{algorithm}[!t]
+\caption{Verification-guided drafting}
+\label{alg:framework}
+\begin{algorithmic}[1]
+\Require Requirement document $R$, contract type $C$, jurisdiction $J$, LLM, expected clauses $\mathcal{M}_C$
+\Ensure Draft $G$, verification report $V$, hallucination report $H$
+\State $P \gets \phi_{\mathrm{role}}(C,J)\oplus\phi_{\mathrm{req}}(R)\oplus\phi_{\mathrm{clauses}}(\mathcal{M}_C)\oplus\phi_{\mathrm{fmt}}$
+\State $G \gets \mathrm{LLM}(P)$
+\State $E \gets \textsc{ExtractClauses}(G)$
+\For{each $m\in\mathcal{M}_C$} \Comment{Eq.~\eqref{eq:clause-score}}
+  \State mark $m$ present in $V$ iff $s_m(G)\ge\tau_m$
+\EndFor
+\State $S_G \gets \textsc{Atomic}(G)$;\; $S_R \gets \textsc{Atomic}(R)$
+\State $H \gets \{s\in S_G : \mathrm{supp}(s)<\delta \wedge \neg\textsc{IsBoilerplate}(s)\}$ \Comment{Eq.~\eqref{eq:support}}
+\State \Return $G, V, H$
+\end{algorithmic}
+\end{algorithm}
+
+% =========================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Datasets.} CUAD v1 \cite{hendrycks2021cuad} (510 contracts; official split of 408 train and \val{THVVerNTest} test contracts) and ContractNLI \cite{koreeda2021contractnli} (607 NDAs; official train/dev/test split with \val{THVSupNTest} test documents). Both are released under CC BY 4.0. The SHA-256 hashes of the dataset files are recorded with the derived clause lists.
+
+\paragraph{Experiment 1: clause verifier.} For each of the \val{THVVerNCats} CUAD categories present in at least 5\% of test contracts, exemplars are drawn from one part of the training split and thresholds are tuned for F1 on \val{THVVerNDev} other training contracts (dev). We compare two clause representations (the category description only, or the description plus up to eight annotated exemplars) and two threshold schemes (one global threshold, or one per category), against the trivial baseline that always predicts ``present''. The configuration used in the pipeline is selected on dev data only: the representation with the higher dev AUROC, with per-category thresholds. We report precision, recall, F1, accuracy and AUROC on the official test split, where a positive is an expert-annotated clause, with 95\% bootstrap confidence intervals over contracts, overall and for the clauses of the service-agreement expected list.
+
+\paragraph{Experiment 2: support scorer.} Each ContractNLI hypothesis is treated as a candidate statement and the contract's spans as source statements. A hypothesis is positive when the experts labelled it \emph{Entailment}. $\delta$ is tuned for F1 on the dev split and results are reported on the test split, for similarity only ($\alpha=1$), NLI only ($\alpha=0$) and the combination ($\alpha=0.5$), with $k=5$. We also report how often contradicted hypotheses are wrongly accepted as supported, the error that matters most for hallucination screening, and compare against the trivial baseline that accepts every statement. Confidence intervals are bootstrapped over NDAs.
+
+\paragraph{Experiment 3: generation.} \TODO{state the number of requirement documents per contract type, how they were produced (scenario library in the released code, edited by the authors), and the jurisdiction (US, matching the source corpora).} We compare the full framework (THV) with direct prompting of the same model (Llama-3 Direct) and with THV without structured prompting (THV $-$StructuredPrompt). Drafts are scored automatically by CCS, CCI and HR, using the verifier configuration and the thresholds $\tau_m$ and $\delta$ selected on dev data in Experiments 1 and 2; because CCS is measured by the verifier, its test-set error rates from Experiment~1 bound the reliability of these scores.
+
+\paragraph{Models and settings.} Sentence encoder: \texttt{all-mpnet-base-v2} \cite{reimers2019sbert}; NLI model: \texttt{nli-deberta-v3-base} \cite{he2023debertav3}; generator: Llama-3-8B-Instruct \cite{grattafiori2024llama3}, temperature 0.2, top-$p$ 0.9. \TODO{add hardware and runtime measured on your machine.}
+
+\paragraph{Statistics.} Means are reported with 95\% bootstrap confidence intervals (10{,}000 resamples) \cite{efron1993bootstrap}; method comparisons use paired bootstrap tests with Bonferroni correction.
+
+% =========================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Which clauses do real contracts contain?}
+Figures~\ref{fig:fig_prevalence_service} and~\ref{fig:fig_prevalence_nda} show clause prevalence. At $\theta=\val{THVThreshold}\%$, \val{THVNExpectedService} clauses are expected in service agreements and \val{THVNExpectedNDA} in NDAs. \TODO{describe which clauses fall just below the threshold, and report how the lists change at 40\% and 60\% (run \texttt{thv derive-clauses --threshold}).}
+
+\genfigure{fig_prevalence_service}{Clause prevalence in CUAD service-type contracts. Blue: clauses in the expected list.}{0.48\linewidth}
+\genfigure{fig_prevalence_nda}{Obligation prevalence in ContractNLI NDAs (addressed = entailed or contradicted).}{0.62\linewidth}
+\gentable{tab_prevalence_service}
+\gentable{tab_prevalence_nda}
+
+\subsection{How accurate is the clause verifier?}
+Table~\ref{tab:verifier} reports the verifier on the CUAD test split. The trivial baseline that always predicts ``present'' reaches an F1 of \val{THVVerAlwaysPresentTrivialBaselineFone}\%. With one global threshold, F1 is \val{THVVerDescriptionOnlyGlobalThresholdFone}\% for the description alone and \val{THVVerDescriptionPlusExemplarsGlobalThresholdFone}\% with exemplars; with per-category thresholds it rises to \val{THVVerDescriptionOnlyPerCategoryThresholdsFone}\% [\val{THVVerDescriptionOnlyPerCategoryThresholdsFoneLo}, \val{THVVerDescriptionOnlyPerCategoryThresholdsFoneHi}] and \val{THVVerDescriptionPlusExemplarsPerCategoryThresholdsFone}\% respectively. Ranking quality (AUROC) is \val{THVVerDescriptionOnlyGlobalThresholdAuroc} for the description alone and \val{THVVerDescriptionPlusExemplarsGlobalThresholdAuroc} with exemplars. The configuration selected on dev data is: \val{THVVerRecommended}.
+
+On the \val{THVNExpectedService} clauses that make up the service-agreement expected list (Table~\ref{tab:verifier-expected}), these clauses are present in most contracts, so the trivial baseline is already strong (F1 \val{THVVerexpAlwaysPresentTrivialBaselineFone}\%). The selected verifier reaches \val{THVVerexpDescriptionOnlyPerCategoryThresholdsFone}\% (AUROC \val{THVVerexpDescriptionOnlyPerCategoryThresholdsAuroc}). \TODO{interpret: per-category thresholds vs global; why exemplars do not help ranking; which categories are reliable and which are near chance (Table~\ref{tab:verifier-percat}); what the expected-list result implies for interpreting CCS in Section~5.4.}
+
+\gentable{tab_verifier}
+\gentable{tab_verifier_expected}
+\genfigure{fig_verifier_percat}{Per-category F1 of the selected clause representation on the CUAD test split, global vs per-category thresholds (15 most frequent categories).}{0.55\linewidth}
+\gentable{tab_verifier_percat}
+
+\subsection{How well does the support scorer detect unsupported statements?}
+Table~\ref{tab:support} reports the support scorer on ContractNLI. Accepting every statement gives an F1 of \val{THVSupAlwaysSupportedTrivialBaselineFone}\%, because \val{THVSupAlwaysSupportedTrivialBaselinePrecision}\% of hypotheses are entailed. The scorers reach F1 \val{THVSupSimilarityOnlyAlphaFone}\% (similarity only), \val{THVSupNliOnlyAlphaFone}\% (NLI only) and \val{THVSupCombinedAlphaFone}\% (combined), with AUROC \val{THVSupSimilarityOnlyAlphaAuroc}, \val{THVSupNliOnlyAlphaAuroc} and \val{THVSupCombinedAlphaAuroc}. The scorers differ most on contradicted statements (Figure~\ref{fig:fig_support_contra}): similarity alone accepts \val{THVSupSimilarityOnlyAlphaContra}\% [\val{THVSupSimilarityOnlyAlphaContraLo}, \val{THVSupSimilarityOnlyAlphaContraHi}] of them as supported, against \val{THVSupCombinedAlphaContra}\% [\val{THVSupCombinedAlphaContraLo}, \val{THVSupCombinedAlphaContraHi}] for the combined scorer. \TODO{interpret: F1 gains over the trivial baseline are small; the value of NLI lies in rejecting contradictions; which hypotheses fail (Table~\ref{tab:support-perhyp}), e.g. negation by exception \cite{koreeda2021contractnli}.}
+
+\gentable{tab_support}
+\genfigure{fig_support_contra}{Share of contradicted statements wrongly accepted as supported (ContractNLI test split), with 95\% bootstrap CI.}{0.6\linewidth}
+\genfigure{fig_support_alpha}{Support scorer on the ContractNLI test split: similarity only, NLI only and combined.}{0.5\linewidth}
+\gentable{tab_support_perhyp}
+
+\subsection{Does verification-guided drafting improve generated contracts?}
+Table~\ref{tab:generation} and Figure~\ref{fig:fig_generation} compare methods on \val{THVGenN} generated drafts. THV reached a CCS of \val{THVGenThvCcs}\% against \val{THVGenLlamaDirectCcs}\% for direct prompting and \val{THVGenThvStructuredpromptCcs}\% without structured prompting; HR was \val{THVGenThvHr}\%, \val{THVGenLlamaDirectHr}\% and \val{THVGenThvStructuredpromptHr}\% respectively. \TODO{interpret only differences that are significant in Table~\ref{tab:significance}; CCS is measured by the verifier, so relate any difference to its accuracy on the expected clauses (Table~\ref{tab:verifier-expected}).}
+
+\gentable{tab_generation}
+\genfigure{fig_generation}{Generated drafts: mean and 95\% bootstrap confidence interval per method.}{0.75\linewidth}
+\gentable{tab_significance}
+\gentable{tab_generation_clauses}
+
+% =========================================================
+\section{Discussion}
+\label{sec:discussion}
+\TODO{3--4 paragraphs, each tied to a table: (1) what data-derived clause lists capture and miss; (2) verifier reliability and what it means for CCS as a metric; (3) support scoring and the limits of NLI for contract language (e.g., negation by exception, as noted by \cite{koreeda2021contractnli}); (4) where human review is still required.}
+
+\section{Limitations}
+\label{sec:limitations}
+\begin{itemize}
+  \item The source corpora consist mostly of US contracts filed with the SEC; the derived lists are applied as jurisdiction-agnostic professional expectations and are not legal requirements of any jurisdiction.
+  \item CUAD has no categories for confidentiality, payment, force majeure or dispute resolution, so these cannot appear in the derived service-agreement list.
+  \item Employment contracts are not covered, for lack of a comparable public annotated corpus.
+  \item Coverage of generated drafts is measured by the verifier itself; on the expected clauses its F1 is only modestly above a trivial baseline (Table~\ref{tab:verifier-expected}), which bounds the reliability of CCS.
+  \item No lawyer reviewed generated drafts; we make no claim about their legal validity or acceptability.
+  \item Requirement documents for the generation study are synthetic scenarios, not client instructions.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\TODO{4--5 sentences summarising the measured findings, with no claim beyond the tables.}
+
+\section*{Data and Code Availability}
+CUAD and ContractNLI are publicly available under CC BY 4.0. The implementation, derived clause lists, benchmark scripts and all generated outputs are available at \TODO{repository / Zenodo DOI}.
+
+\section*{Declarations}
+\paragraph{Funding} \TODO{}
+\paragraph{Conflict of interest} The authors declare no conflict of interest.
+\paragraph{Use of generative AI} \TODO{Describe honestly how AI tools were used (e.g., code development, editing) and state that the authors verified all code, numbers and references. Check the target journal's policy.}
+
+\input{references.tex}
+
+\end{document}

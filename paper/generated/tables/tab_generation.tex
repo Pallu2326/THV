@@ -1,0 +1,15 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Generated drafts, measured automatically: mean [95\% bootstrap CI]. CCS and CCI are computed by the clause verifier against the data-derived expected list (its accuracy is in Table~\ref{tab:verifier}); HR is the share of statements unsupported by the requirements.}
+\label{tab:generation}
+\begin{tabular}{lcccc}
+\toprule
+Method & $n$ & CCS (\%) & CCI & HR (\%) \\
+\midrule
+Llama-3 Direct & 50 & 80.25 [75.63, 84.12] & 0.45 [0.43, 0.47] & 66.25 [64.48, 68.08] \\
+THV & 50 & 90.40 [87.26, 93.28] & 0.51 [0.49, 0.54] & 53.78 [50.27, 57.59] \\
+THV -StructuredPrompt & 50 & 80.25 [75.63, 84.12] & 0.45 [0.43, 0.47] & 66.25 [64.48, 68.08] \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Paired bootstrap tests (10,000 resamples), Bonferroni-corrected.}
+\label{tab:significance}
+\begin{tabular}{llccc}
+\toprule
+Comparison & Metric & $n$ & Difference & $p$ (corr.) \\
+\midrule
+THV vs Llama-3 Direct & CCS & 50 & 10.15 & 0.0006 \\
+THV vs Llama-3 Direct & HR & 50 & -12.47 & 0.0006 \\
+THV vs THV -StructuredPrompt & CCS & 50 & 10.15 & 0.0006 \\
+THV vs THV -StructuredPrompt & HR & 50 & -12.47 & 0.0006 \\
+\bottomrule
+\end{tabular}
+\end{table}

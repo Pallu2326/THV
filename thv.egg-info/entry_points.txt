@@ -1,0 +1,2 @@
+[console_scripts]
+thv = thv.cli:main

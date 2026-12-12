@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: thv
+Version: 0.1.0
+Summary: Trust-aware Human-in-the-loop Verification for LLM legal contract generation
+Requires-Python: >=3.10
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Requires-Dist: pyyaml>=6
+Requires-Dist: flask>=3
+Requires-Dist: openpyxl>=3.1
+Requires-Dist: matplotlib>=3.7
+Provides-Extra: models
+Requires-Dist: sentence-transformers>=2.7; extra == "models"
+Requires-Dist: torch>=2.1; extra == "models"
+Provides-Extra: rag
+Requires-Dist: faiss-cpu>=1.7; extra == "rag"
+Provides-Extra: hf
+Requires-Dist: transformers>=4.40; extra == "hf"
+Requires-Dist: accelerate>=0.30; extra == "hf"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"

@@ -1,0 +1,16 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Support scorer against ContractNLI labels on the test split (123 NDAs $\times$ 17 hypotheses). Positive = hypothesis entailed by the contract; $\delta$ tuned on the dev split. Last column: contradicted hypotheses wrongly accepted as supported. 95\% bootstrap CIs over NDAs.}
+\label{tab:support}
+\begin{tabular}{lcccccc}
+\toprule
+Scorer & $\delta$ & P (\%) & R (\%) & F1 (\%) & AUROC & Contra.\ accepted (\%) \\
+\midrule
+always supported (trivial) & -- & 46.3 & 100.0 & 63.3 {\scriptsize[60.3, 66.3]} & -- & 100.0 {\scriptsize[100.0, 100.0]} \\
+similarity only (alpha=1) & 0.638 & 57.3 & 88.0 & 69.4 {\scriptsize[66.8, 71.9]} & 0.763 {\scriptsize[0.741, 0.786]} & 69.1 {\scriptsize[61.8, 75.6]} \\
+NLI only (alpha=0) & 0.009 & 63.9 & 72.6 & 68.0 {\scriptsize[65.3, 70.3]} & 0.749 {\scriptsize[0.729, 0.769]} & 20.0 {\scriptsize[14.3, 26.3]} \\
+combined (alpha=0.5) & 0.076 & 64.4 & 73.0 & 68.4 {\scriptsize[65.8, 70.8]} & 0.759 {\scriptsize[0.738, 0.779]} & 20.0 {\scriptsize[14.3, 26.3]} \\
+\bottomrule
+\end{tabular}
+\end{table}
